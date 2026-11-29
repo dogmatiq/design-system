@@ -1,0 +1,14 @@
+{
+	"name": "@dogmatiq/design-system",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Design tokens for Dogmatiq's web interfaces",
+	"license": "MIT",
+	"type": "module",
+	"packageManager": "pnpm@12.16.1",
+	"devDependencies": {
+		"@biomejs/biome": "2.6.8",
+		"@vitest/coverage-v8": "^5.1.2",
+		"vitest": "^5.1.2"
+	}
+}
