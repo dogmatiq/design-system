@@ -1,14 +1,52 @@
 {
 	"name": "@dogmatiq/design-system",
 	"version": "0.0.0",
-	"private": true,
 	"description": "Design tokens for Dogmatiq's web interfaces",
+	"keywords": [
+		"design-system",
+		"design-tokens",
+		"fonts",
+		"tailwindcss"
+	],
 	"license": "MIT",
+	"author": "James Harris",
 	"type": "module",
+	"homepage": "https://github.com/dogmatiq/design-system#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/dogmatiq/design-system.git"
+	},
+	"bugs": {
+		"url": "https://github.com/dogmatiq/design-system/issues"
+	},
 	"packageManager": "pnpm@12.16.1",
+	"publishConfig": {
+		"access": "public"
+	},
+	"exports": {
+		"./fonts.css": "./tokens/fonts.css",
+		"./tailwind.css": "./tokens/tailwind.css",
+		"./tokens.css": "./tokens/tokens.css"
+	},
+	"files": [
+		"/tokens/*.css"
+	],
+	"dependencies": {
+		"@fontsource-variable/ibm-plex-sans": "^5.3.0",
+		"@fontsource-variable/jetbrains-mono": "^5.3.0"
+	},
+	"peerDependencies": {
+		"tailwindcss": "^4.0.0"
+	},
+	"peerDependenciesMeta": {
+		"tailwindcss": {
+			"optional": true
+		}
+	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.8",
 		"@vitest/coverage-v8": "^5.1.2",
+		"publint": "^0.3.25",
 		"vitest": "^5.1.2"
 	}
 }

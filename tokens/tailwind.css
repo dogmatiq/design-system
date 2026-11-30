@@ -1,10 +1,11 @@
 /*
- * Tailwind CSS v4 theme for the Dogmatiq design tokens.
+ * Tailwind CSS v4 theme for the Dogmatiq design tokens. It loads the tokens and
+ * their fonts too.
  *
- * Import it after Tailwind itself, and keep tokens.css beside it:
+ * Import it after Tailwind itself:
  *
  *     @import "tailwindcss";
- *     @import "./tailwind.css";
+ *     @import "@dogmatiq/design-system/tailwind.css";
  *
  * To add a color, font or shadow token to the theme, define it in tokens.css,
  * then map it in "@theme inline" below, with "dq-" left out of the new name:
@@ -16,6 +17,7 @@
  */
 
 @import "./tokens.css";
+@import "./fonts.css";
 
 /*
  * The tokens' colors, fonts and shadows, as Tailwind classes. For example,

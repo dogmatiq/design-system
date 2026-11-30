@@ -1,0 +1,15 @@
+/*
+ * The fonts of the Dogmatiq design tokens: IBM Plex Sans and JetBrains Mono,
+ * upright and italic.
+ *
+ * The Tailwind theme loads this file. Without the theme, import it beside the
+ * tokens:
+ *
+ *     @import "@dogmatiq/design-system/tokens.css";
+ *     @import "@dogmatiq/design-system/fonts.css";
+ */
+
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/ibm-plex-sans/wght-italic.css";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/jetbrains-mono/wght-italic.css";
