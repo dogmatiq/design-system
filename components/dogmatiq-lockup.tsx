@@ -23,6 +23,8 @@ export interface DogmatiqLockupProps
  * x-height clear around the whole lockup, which is about half its height.
  *
  * It reads as "Dogmatiq" followed by the name.
+ *
+ * It's for official Dogmatiq projects only. See logos/LICENSE in the package.
  */
 export function DogmatiqLockup({
 	name,

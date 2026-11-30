@@ -76,8 +76,9 @@ Keep one x-height, about half the wordmark's height, clear around either.
 ## License
 
 The code is under the MIT license. The Dogmatiq wordmark, in [`logos`], isn't:
-it has its own [license][logos license], which allows it to be redistributed
-unaltered as part of this package and displayed through its components.
+it has its own [license][logos license]. Anyone may redistribute it as part of
+this package and display it to refer to Dogmatiq, but only official Dogmatiq
+projects may use it as their own logo, including with `DogmatiqLockup`.
 
 <!-- references -->
 
