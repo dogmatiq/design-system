@@ -1,0 +1,5 @@
+# Dependencies may not run install scripts unless they're allowed here.
+allowBuilds:
+  # Storybook's esbuild installs its binary as a platform-specific dependency,
+  # so its script isn't needed.
+  esbuild: false

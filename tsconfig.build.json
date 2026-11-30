@@ -6,5 +6,6 @@
 		"rootDir": ".",
 		"outDir": "artifacts/dist"
 	},
-	"exclude": ["**/*.test.ts", "**/*.test.tsx"]
+	"exclude": ["**/*.test.ts", "**/*.test.tsx", "**/*.stories.tsx"],
+	"include": ["components", "logos"]
 }

@@ -49,6 +49,8 @@ from the package itself:
 import { DogmatiqWordmark } from "@dogmatiq/design-system";
 ```
 
+The components are documented in the Storybook.
+
 ## Contents
 
 - [`tokens.css`] — the tokens, as CSS custom properties.

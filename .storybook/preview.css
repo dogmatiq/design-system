@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "../tokens/tailwind.css";
+
+/*
+ * The theme tells Tailwind to look for the components' classes in the built
+ * package. The stories use the components' source, so it's scanned instead,
+ * and a change to a component's classes shows without a build.
+ */
+@source "../components";
