@@ -10,30 +10,6 @@ export interface DogmatiqLockupProps
 	name: string;
 }
 
-/*
- * The brand guide measures the lockup in x-heights of the wordmark, and sets
- * the name at 1.43 x-heights. The name is at the font size, so 1em is 1.43
- * x-heights, and an x-height is 1em/1.43. The wordmark's x-height is 120 view
- * box units, so 1em is 171.6 units.
- *
- * Each part sits on the baseline of the name, so the baselines of the wordmark
- * and the name are level whatever the font's metrics.
- */
-const classes = {
-	lockup: "inline-block whitespace-nowrap leading-none",
-
-	// From the top of the d to the bottom of the q, 248 units, which is 2.07
-	// x-heights. It's 0.04 x-heights thick but never thinner than a pixel, with
-	// 0.5 x-heights on each side. Its bottom is level with the bottom of the q,
-	// 64 units below the baseline.
-	rule: "inline-block mx-[calc(0.5em/1.43)] h-[calc(248em/171.6)] w-[max(1px,calc(0.04em/1.43))] bg-line align-[calc(-64em/171.6)]",
-
-	name: "font-sans font-light text-foreground-subtle",
-
-	// A space, so that it reads as two words but isn't seen.
-	space: "text-[length:0]",
-};
-
 /**
  * The Dogmatiq wordmark, a thin rule and a name, drawn from the measurements in
  * the brand guide.
@@ -53,15 +29,30 @@ export function DogmatiqLockup({
 	className,
 	...props
 }: DogmatiqLockupProps) {
+	// The brand guide measures the lockup in x-heights of the wordmark, and
+	// sets the name at 1.43 x-heights. The name is at the font size, so 1em is
+	// 1.43 x-heights, and an x-height is 1em/1.43. The wordmark's x-height is
+	// 120 view box units, so 1em is 171.6 units.
+	//
+	// Each part sits on the baseline of the name, so the baselines of the
+	// wordmark and the name are level whatever the font's metrics.
 	return (
 		<span
-			className={className ? `${classes.lockup} ${className}` : classes.lockup}
+			className={`inline-block whitespace-nowrap leading-none ${className ?? ""}`}
 			{...props}
 		>
 			<DogmatiqWordmark />
-			<span aria-hidden="true" className={classes.rule} />
-			<span className={classes.name}>
-				<span className={classes.space}> </span>
+			<span
+				aria-hidden="true"
+				// From the top of the d to the bottom of the q, 248 units, which is
+				// 2.07 x-heights. It's 0.04 x-heights thick but never thinner than
+				// a pixel, with 0.5 x-heights on each side. Its bottom is level with
+				// the bottom of the q, 64 units below the baseline.
+				className="inline-block mx-[calc(0.5em/1.43)] h-[calc(248em/171.6)] w-[max(1px,calc(0.04em/1.43))] bg-line align-[calc(-64em/171.6)]"
+			/>
+			<span className="font-sans font-light text-foreground-subtle">
+				{/* A space, so that it reads as two words but isn't seen. */}
+				<span className="text-[length:0]"> </span>
 				{name}
 			</span>
 		</span>

@@ -38,7 +38,9 @@ describe("the components", () => {
 		// recognizes changes its output.
 		let css = tailwind.build([]);
 		const names = new Set(
-			classLists(standalone + lockup).flatMap((list) => list.split(/\s+/)),
+			classLists(standalone + lockup)
+				.flatMap((list) => list.split(/\s+/))
+				.filter(Boolean),
 		);
 		const unknown = [...names].filter((name) => {
 			const next = tailwind.build([name]);
