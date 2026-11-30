@@ -52,3 +52,6 @@ jobs:
     name: Shared
     uses: dogmatiq/repos/.github/workflows/shared-ci.yml@main
     secrets: inherit
+    permissions:
+      contents: read
+      id-token: write
