@@ -41,8 +41,9 @@ Without Tailwind CSS, import the tokens and the fonts:
 ## Components
 
 The React components need React 19 and Tailwind CSS 4, with the theme
-imported as above. The theme tells Tailwind to generate the components'
-classes. They're imported from the package itself:
+imported as above. The theme tells Tailwind where the components' classes are,
+so don't add an `@source` line for this package yourself. The components are
+imported from the package itself:
 
 ```tsx
 import { DogmatiqLockup, DogmatiqWordmark } from "@dogmatiq/design-system";
