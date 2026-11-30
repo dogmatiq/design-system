@@ -12,8 +12,7 @@ Design tokens for Dogmatiq's web interfaces.
 
 </div>
 
-Design tokens are the colors, fonts and shadow that every interface shares. This
-repository holds them, with notes on how components look.
+Design tokens are the colors, fonts and shadow that every interface shares.
 
 ## Usage
 
@@ -44,12 +43,9 @@ Without Tailwind CSS, import the tokens and the fonts:
 - [`tokens.css`] — the tokens, as CSS custom properties.
 - [`fonts.css`] — the fonts that the tokens name.
 - [`tailwind.css`] — a theme for Tailwind CSS, with classes for the tokens.
-- [Component notes] — how components look, and the type, links and icons that
-  they share.
 
 <!-- references -->
 
-[component notes]: docs/components.md
 [`fonts.css`]: tokens/fonts.css
 [tailwind css]: https://tailwindcss.com
 [`tailwind.css`]: tokens/tailwind.css
