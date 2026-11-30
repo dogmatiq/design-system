@@ -54,20 +54,12 @@ import { DogmatiqWordmark } from "@dogmatiq/design-system";
 - [`tokens.css`] — the tokens, as CSS custom properties.
 - [`fonts.css`] — the fonts that the tokens name.
 - [`tailwind.css`] — a theme for Tailwind CSS, with classes for the tokens.
-- [`components`] — the React components, which the package builds into `dist`.
-
-## License
-
-The code is under the [MIT license]. The Dogmatiq wordmark, in [`logos`], is
-under its [own license][logos license].
+- [`components`] — the React components.
 
 <!-- references -->
 
 [`components`]: components/
 [`fonts.css`]: tokens/fonts.css
-[`logos`]: logos/
-[mit license]: LICENSE
-[logos license]: logos/LICENSE
 [tailwind css]: https://tailwindcss.com
 [`tailwind.css`]: tokens/tailwind.css
 [`tokens.css`]: tokens/tokens.css
