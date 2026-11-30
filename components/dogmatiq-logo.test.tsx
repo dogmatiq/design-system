@@ -58,14 +58,20 @@ describe("DogmatiqWordmark", () => {
 		expect(html).toContain('fill="currentColor"');
 	});
 
-	it("is sized from its width, keeping its proportions", () => {
-		const html = renderToStaticMarkup(<DogmatiqWordmark width={1036} />);
+	it("is 20 pixels tall unless a class says otherwise", () => {
+		const html = renderToStaticMarkup(<DogmatiqWordmark />);
 
-		expect(html).toContain("--dq-wordmark-width:1036px");
-		expect(html).toContain('height="252"');
-		expect(html).toContain(
-			`aspect-[${wordmark.viewBox[2]}/${wordmark.viewBox[3]}]`,
-		);
+		// An attribute, not a class, so that a height class overrides it.
+		expect(html).toContain('height="20"');
+		expect(html).toContain("w-auto");
+	});
+
+	it("is never shorter than the brand guide's minimum", () => {
+		const html = renderToStaticMarkup(<DogmatiqWordmark className="h-2" />);
+
+		// The guide's minimum is 64 pixels wide, which is 15.6 pixels tall.
+		expect((64 * wordmark.viewBox[3]) / wordmark.viewBox[2]).toBeLessThan(16);
+		expect(html).toContain("min-h-4");
 	});
 
 	it("takes a different accessible name", () => {
@@ -89,6 +95,7 @@ describe("DogmatiqLockup", () => {
 	});
 
 	it("puts the wordmark's baseline on the name's", () => {
+		expect(wordmarkClasses).toContain(`h-[calc(${h}em/${xHeight})]`);
 		expect(wordmarkClasses).toContain(`align-[calc(-${h + y}em/${xHeight})]`);
 	});
 

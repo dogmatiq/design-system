@@ -31,9 +31,9 @@ const classes = {
 	lockup:
 		"inline-block whitespace-nowrap leading-0 text-[length:calc(var(--dq-wordmark-width)*120/1036)]",
 
-	// Tailwind makes every <svg> a block, so it's put back in line. The
-	// bottom of the wordmark's view box is 66 units below the baseline.
-	wordmark: "inline-block align-[calc(-66em/120)]",
+	// Tailwind makes every <svg> a block, so it's put back in line. Its view
+	// box is 252 units tall, and its bottom is 66 units below the baseline.
+	wordmark: "inline-block h-[calc(252em/120)] align-[calc(-66em/120)]",
 
 	// From the top of the d to the bottom of the q, 2.07 x-heights tall, 0.04
 	// thick but never thinner than a pixel, with 0.5 on each side. Its bottom
@@ -71,7 +71,7 @@ export function DogmatiqLockup({
 			style={{ "--dq-wordmark-width": `${width}px`, ...style } as CSSProperties}
 			{...props}
 		>
-			<DogmatiqWordmark width={width} className={classes.wordmark} />
+			<DogmatiqWordmark className={classes.wordmark} />
 			<span aria-hidden="true" className={classes.rule} />
 			<span className={classes.name}>
 				<span className={classes.space}> </span>

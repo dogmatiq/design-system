@@ -47,12 +47,13 @@ classes. They're imported from the package itself:
 ```tsx
 import { DogmatiqLockup, DogmatiqWordmark } from "@dogmatiq/design-system";
 
-<DogmatiqWordmark width={80} />
+<DogmatiqWordmark className="h-6" />
 <DogmatiqLockup name="example" width={80} />
 ```
 
 - `DogmatiqWordmark` — the Dogmatiq wordmark, in the color of the text around
-  it, so it follows the theme. `width` is in pixels, at least 64.
+  it, so it follows the theme. Size it by its height with a class, such as
+  `h-6`. It's 20 pixels tall by default, and never less than 16.
 - `DogmatiqLockup` — the wordmark, a thin rule and the name of a product or
   repository, drawn from the measurements in the brand guide. `width` is the
   wordmark's, not the whole lockup's.

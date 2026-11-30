@@ -5,5 +5,4 @@ export {
 export {
 	DogmatiqWordmark,
 	type DogmatiqWordmarkProps,
-	minimumWordmarkWidth,
 } from "./dogmatiq-wordmark.js";
