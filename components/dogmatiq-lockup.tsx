@@ -4,8 +4,8 @@ import { DogmatiqWordmark } from "./dogmatiq-wordmark.js";
 export interface DogmatiqLockupProps
 	extends Omit<ComponentProps<"span">, "children"> {
 	/**
-	 * The name of the product or repository, written exactly as it is written
-	 * elsewhere: lower case for a repository, and without "The".
+	 * The name that the lockup shows beside the wordmark, written exactly as it
+	 * is written elsewhere.
 	 */
 	name: string;
 }
@@ -35,8 +35,8 @@ const classes = {
 };
 
 /**
- * The Dogmatiq wordmark, a thin rule and the name of a product or repository,
- * drawn from the measurements in the brand guide.
+ * The Dogmatiq wordmark, a thin rule and a name, drawn from the measurements in
+ * the brand guide.
  *
  * It's sized from the font size, as the wordmark is, so a class such as
  * "text-sm" or "text-sm md:text-base" sizes it. The name is at the font size,
