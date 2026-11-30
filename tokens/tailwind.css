@@ -21,9 +21,11 @@
 
 /*
  * The components' classes. Tailwind doesn't look in node_modules for classes
- * by itself, so without this it wouldn't generate them.
+ * by itself, so without this it wouldn't generate them. Only their JavaScript is
+ * scanned, which is built without comments, so that a class that a comment
+ * mentions isn't generated.
  */
-@source "../dist";
+@source "../dist/components/*.js";
 
 /*
  * The tokens' colors, fonts and shadows, as Tailwind classes. For example,

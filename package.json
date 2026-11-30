@@ -26,8 +26,8 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "tsc -p .",
-		"prepack": "tsc -p ."
+		"build": "tsc -p . --removeComments --declaration false && tsc -p . --emitDeclarationOnly",
+		"prepack": "tsc -p . --removeComments --declaration false && tsc -p . --emitDeclarationOnly"
 	},
 	"exports": {
 		".": {
