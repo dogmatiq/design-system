@@ -4,8 +4,7 @@ import { DogmatiqWordmark } from "./dogmatiq-wordmark.js";
 export interface DogmatiqLockupProps
 	extends Omit<ComponentProps<"span">, "children"> {
 	/**
-	 * The name that the lockup shows beside the wordmark, written exactly as it
-	 * is written elsewhere.
+	 * The name that the lockup shows beside the wordmark.
 	 */
 	name: string;
 }
