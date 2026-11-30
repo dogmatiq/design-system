@@ -58,16 +58,15 @@ import { DogmatiqWordmark } from "@dogmatiq/design-system";
 
 ## License
 
-The code is under the MIT license. The Dogmatiq wordmark, in [`logos`], isn't:
-it has its own [license][logos license]. Anyone may redistribute it as part of
-this package and display it to refer to Dogmatiq, but only official Dogmatiq
-projects may use it as their own logo, including in a lockup.
+The code is under the [MIT license]. The Dogmatiq wordmark, in [`logos`], is
+under its [own license][logos license].
 
 <!-- references -->
 
 [`components`]: components/
 [`fonts.css`]: tokens/fonts.css
 [`logos`]: logos/
+[mit license]: LICENSE
 [logos license]: logos/LICENSE
 [tailwind css]: https://tailwindcss.com
 [`tailwind.css`]: tokens/tailwind.css

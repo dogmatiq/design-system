@@ -26,23 +26,23 @@
 		"access": "public"
 	},
 	"scripts": {
-		"build": "tsc -p . --removeComments --declaration false && tsc -p . --emitDeclarationOnly",
-		"prepack": "tsc -p . --removeComments --declaration false && tsc -p . --emitDeclarationOnly"
+		"build": "tsc -p tsconfig.build.json",
+		"prepack": "tsc -p tsconfig.build.json"
 	},
 	"exports": {
 		".": {
-			"types": "./dist/components/index.d.ts",
-			"default": "./dist/components/index.js"
+			"types": "./artifacts/dist/components/index.d.ts",
+			"default": "./artifacts/dist/components/index.js"
 		},
 		"./fonts.css": "./tokens/fonts.css",
 		"./tailwind.css": "./tokens/tailwind.css",
 		"./tokens.css": "./tokens/tokens.css"
 	},
 	"files": [
-		"/dist/components/*.js",
-		"/dist/components/*.d.ts",
-		"/dist/logos/*.js",
-		"/dist/logos/*.d.ts",
+		"/artifacts/dist/components/*.js",
+		"/artifacts/dist/components/*.d.ts",
+		"/artifacts/dist/logos/*.js",
+		"/artifacts/dist/logos/*.d.ts",
 		"/logos/LICENSE",
 		"/tokens/*.css"
 	],
