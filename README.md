@@ -42,29 +42,12 @@ Without Tailwind CSS, import the tokens and the fonts:
 
 The React components need React 19 and Tailwind CSS 4, with the theme
 imported as above. The theme tells Tailwind where the components' classes are,
-so don't add an `@source` line for this package yourself. The components are
-imported from the package itself:
+so don't add an `@source` line for this package yourself. Import the components
+from the package itself:
 
 ```tsx
-import { DogmatiqLockup, DogmatiqWordmark } from "@dogmatiq/design-system";
-
-<DogmatiqWordmark className="text-sm" />
-<DogmatiqLockup name="example" className="text-sm md:text-base" />
+import { DogmatiqWordmark } from "@dogmatiq/design-system";
 ```
-
-- `DogmatiqWordmark` — the Dogmatiq wordmark, in the color of the text around
-  it, so it follows the theme.
-- `DogmatiqLockup` — the Dogmatiq lockup, which pairs the wordmark with a name
-  to show that the name is Dogmatiq's. It's the wordmark, a thin rule and the
-  name, drawn from the measurements in the brand guide.
-
-Both are sized from the font size, like text, so they take the font size
-around them, or a class such as `text-sm` sets it. The lockup's name is at the
-font size, and its wordmark is the same size as a `DogmatiqWordmark` would be.
-At 14 pixels the wordmark is about 85 pixels wide. It's never narrower than the
-brand guide's minimum of 64 pixels.
-
-Keep one x-height, about half the wordmark's height, clear around either.
 
 ## Contents
 
@@ -78,7 +61,7 @@ Keep one x-height, about half the wordmark's height, clear around either.
 The code is under the MIT license. The Dogmatiq wordmark, in [`logos`], isn't:
 it has its own [license][logos license]. Anyone may redistribute it as part of
 this package and display it to refer to Dogmatiq, but only official Dogmatiq
-projects may use it as their own logo, including with `DogmatiqLockup`.
+projects may use it as their own logo, including in a lockup.
 
 <!-- references -->
 
