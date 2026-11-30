@@ -49,11 +49,7 @@ from the package itself:
 import { DogmatiqWordmark } from "@dogmatiq/design-system";
 ```
 
-The components are documented in the Storybook. To run it:
-
-```sh
-make storybook
-```
+The components are documented in the Storybook.
 
 ## Contents
 
