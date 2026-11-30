@@ -1,5 +1,4 @@
-import type { ComponentProps } from "react";
-import { wordmark } from "../logos/wordmark.js";
+import type { ComponentProps, CSSProperties } from "react";
 import { DogmatiqWordmark } from "./dogmatiq-wordmark.js";
 
 export interface DogmatiqLockupProps
@@ -18,6 +17,36 @@ export interface DogmatiqLockupProps
 	width?: number;
 }
 
+/*
+ * The brand guide measures the lockup in x-heights of the wordmark. The
+ * lockup's font size is one x-height, so 1em is one x-height in the classes
+ * below. The wordmark's view box is 1036 units wide and its x-height is 120
+ * units, so the x-height is 120/1036 of the wordmark's width.
+ *
+ * Each part is aligned to the baseline of the name with vertical-align, so
+ * the baselines of the wordmark and the name are level whatever the font's
+ * metrics.
+ */
+const classes = {
+	lockup:
+		"inline-block whitespace-nowrap leading-0 text-[length:calc(var(--dq-wordmark-width)*120/1036)]",
+
+	// Tailwind makes every <svg> a block, so it's put back in line. The
+	// bottom of the wordmark's view box is 66 units below the baseline.
+	wordmark: "inline-block align-[calc(-66em/120)]",
+
+	// From the top of the d to the bottom of the q, 2.07 x-heights tall, 0.04
+	// thick but never thinner than a pixel, with 0.5 on each side. Its bottom
+	// is level with the bottom of the q, 64 units below the baseline.
+	rule: "inline-block mx-[0.5em] h-[calc(248em/120)] w-[max(1px,0.04em)] bg-line align-[calc(-64em/120)]",
+
+	// So that capital letters would be one x-height tall.
+	name: "font-sans text-[1.43em] leading-none font-light text-foreground-subtle",
+
+	// A space, so that it reads as two words but isn't seen.
+	space: "text-[length:0]",
+};
+
 /**
  * The Dogmatiq wordmark, a thin rule and the name of a product or repository,
  * drawn from the measurements in the brand guide.
@@ -32,61 +61,20 @@ export interface DogmatiqLockupProps
 export function DogmatiqLockup({
 	name,
 	width = 80,
+	className,
 	style,
 	...props
 }: DogmatiqLockupProps) {
-	const [, y, w, h] = wordmark.viewBox;
-
-	// The size of one view box unit, in pixels.
-	const unit = width / w;
-
-	// The brand guide's measurements are in x-heights.
-	const x = wordmark.xHeight * unit;
-
-	// How far below the baseline the bottom of the wordmark's SVG is. Its view
-	// box goes a little below the bottom of the q.
-	const svgDescent = (h + y) * unit;
-
 	return (
 		<span
-			style={{
-				display: "inline-block",
-				whiteSpace: "nowrap",
-				lineHeight: 0,
-				...style,
-			}}
+			className={className ? `${classes.lockup} ${className}` : classes.lockup}
+			style={{ "--dq-wordmark-width": `${width}px`, ...style } as CSSProperties}
 			{...props}
 		>
-			{/*
-			 * Each part is aligned to the baseline of the name, with
-			 * vertical-align, so the baselines of the wordmark and the name are
-			 * level whatever the font's metrics.
-			 */}
-			<DogmatiqWordmark width={width} style={{ verticalAlign: -svgDescent }} />
-			<span
-				aria-hidden="true"
-				style={{
-					display: "inline-block",
-					// From the top of the d to the bottom of the q, 2.07 x-heights.
-					height: (wordmark.ascender + wordmark.descender) * unit,
-					width: Math.max(1, 0.04 * x),
-					marginInline: 0.5 * x,
-					verticalAlign: -wordmark.descender * unit,
-					backgroundColor: "var(--dq-color-line)",
-				}}
-			/>
-			<span
-				style={{
-					// So that capital letters would be one x-height tall.
-					fontSize: 1.43 * x,
-					lineHeight: 1,
-					fontFamily: "var(--dq-font-sans)",
-					fontWeight: 300,
-					color: "var(--dq-color-foreground-subtle)",
-				}}
-			>
-				{/* A space, so that it reads as two words but isn't seen. */}
-				<span style={{ fontSize: 0 }}> </span>
+			<DogmatiqWordmark width={width} className={classes.wordmark} />
+			<span aria-hidden="true" className={classes.rule} />
+			<span className={classes.name}>
+				<span className={classes.space}> </span>
 				{name}
 			</span>
 		</span>

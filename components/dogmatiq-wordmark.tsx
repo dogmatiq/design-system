@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import { wordmark } from "../logos/wordmark.js";
 
 /** The narrowest that the wordmark may be, in pixels. */
@@ -25,10 +25,12 @@ export interface DogmatiqWordmarkProps
  */
 export function DogmatiqWordmark({
 	width = 80,
+	className,
 	style,
 	...props
 }: DogmatiqWordmarkProps) {
 	const [, , w, h] = wordmark.viewBox;
+	const classes = "aspect-[1036/252] h-auto w-(--dq-wordmark-width) shrink-0";
 
 	return (
 		<svg
@@ -37,7 +39,8 @@ export function DogmatiqWordmark({
 			viewBox={wordmark.viewBox.join(" ")}
 			width={width}
 			height={(width * h) / w}
-			style={{ flexShrink: 0, ...style }}
+			className={className ? `${classes} ${className}` : classes}
+			style={{ "--dq-wordmark-width": `${width}px`, ...style } as CSSProperties}
 			{...props}
 		>
 			<path fill="currentColor" d={wordmark.path} />

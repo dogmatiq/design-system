@@ -14,7 +14,8 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 ### Added
 
-- Added the `DogmatiqWordmark` and `DogmatiqLockup` React components.
+- Added the `DogmatiqWordmark` and `DogmatiqLockup` React components, styled
+  with Tailwind CSS.
 
 ## [0.1.0] - 2026-12-01
 

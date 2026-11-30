@@ -20,6 +20,12 @@
 @import "./fonts.css";
 
 /*
+ * The components' classes. Tailwind doesn't look in node_modules for classes
+ * by itself, so without this it wouldn't generate them.
+ */
+@source "../dist";
+
+/*
  * The tokens' colors, fonts and shadows, as Tailwind classes. For example,
  * "bg-surface-raised" uses --dq-color-surface-raised. The tokens' colors and
  * fonts replace Tailwind's own, and their shadows are added to Tailwind's.
