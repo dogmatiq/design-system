@@ -1,11 +1,13 @@
 {
 	"name": "@dogmatiq/design-system",
 	"version": "0.0.0",
-	"description": "Design tokens for Dogmatiq's web interfaces",
+	"description": "Design tokens and React components for Dogmatiq's web interfaces",
 	"keywords": [
+		"components",
 		"design-system",
 		"design-tokens",
 		"fonts",
+		"react",
 		"tailwindcss"
 	],
 	"license": "MIT",
@@ -23,12 +25,25 @@
 	"publishConfig": {
 		"access": "public"
 	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"prepack": "tsc -p tsconfig.build.json"
+	},
 	"exports": {
+		".": {
+			"types": "./artifacts/dist/components/index.d.ts",
+			"default": "./artifacts/dist/components/index.js"
+		},
 		"./fonts.css": "./tokens/fonts.css",
 		"./tailwind.css": "./tokens/tailwind.css",
 		"./tokens.css": "./tokens/tokens.css"
 	},
 	"files": [
+		"/artifacts/dist/components/*.js",
+		"/artifacts/dist/components/*.d.ts",
+		"/artifacts/dist/logos/*.js",
+		"/artifacts/dist/logos/*.d.ts",
+		"/logos/LICENSE",
 		"/tokens/*.css"
 	],
 	"dependencies": {
@@ -36,17 +51,28 @@
 		"@fontsource-variable/jetbrains-mono": "^5.3.0"
 	},
 	"peerDependencies": {
+		"react": "^19.0.0",
 		"tailwindcss": "^4.0.0"
 	},
 	"peerDependenciesMeta": {
+		"react": {
+			"optional": true
+		},
 		"tailwindcss": {
 			"optional": true
 		}
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.8",
+		"@tailwindcss/node": "^4.3.5",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
 		"@vitest/coverage-v8": "^5.1.2",
 		"publint": "^0.3.25",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^7.0.2",
 		"vitest": "^5.1.2"
 	}
 }

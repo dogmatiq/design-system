@@ -5,7 +5,7 @@
   <img alt="Dogmatiq design-system" src="https://dogmatiq.io/res/img/dynamic/repo/design-system/banner/light.svg" height="44">
 </picture>
 
-Design tokens for Dogmatiq's web interfaces.
+Design tokens and React components for Dogmatiq's web interfaces.
 
 [![Latest version](https://dogmatiq.io/res/img/dynamic/repo/design-system/badge/semver.svg)](https://github.com/dogmatiq/design-system/releases)
 [![Build status](https://dogmatiq.io/res/img/dynamic/repo/design-system/badge/build.svg)](https://github.com/dogmatiq/design-system/actions/workflows/ci.yml)
@@ -38,14 +38,27 @@ Without Tailwind CSS, import the tokens and the fonts:
 @import "@dogmatiq/design-system/fonts.css";
 ```
 
+## Components
+
+The React components need React 19 and Tailwind CSS 4, with the theme
+imported as above. The theme tells Tailwind where the components' classes are,
+so don't add an `@source` line for this package yourself. Import the components
+from the package itself:
+
+```tsx
+import { DogmatiqWordmark } from "@dogmatiq/design-system";
+```
+
 ## Contents
 
 - [`tokens.css`] — the tokens, as CSS custom properties.
 - [`fonts.css`] — the fonts that the tokens name.
 - [`tailwind.css`] — a theme for Tailwind CSS, with classes for the tokens.
+- [`components`] — the React components.
 
 <!-- references -->
 
+[`components`]: components/
 [`fonts.css`]: tokens/fonts.css
 [tailwind css]: https://tailwindcss.com
 [`tailwind.css`]: tokens/tailwind.css

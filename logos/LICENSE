@@ -1,0 +1,20 @@
+Copyright (c) 2026 James Harris. All rights reserved.
+
+The Dogmatiq logos in this directory, and the files built from them, are not
+covered by the MIT license at the root of this repository. They may not be
+copied, modified or redistributed without permission, except as follows.
+
+1. Anyone may redistribute them unaltered as part of the @dogmatiq/design-system
+   package, including in the files that are built from them.
+
+2. Anyone may display them unaltered to refer to Dogmatiq and its projects, for
+   example beside the words "built with Dogmatiq".
+
+3. Only official Dogmatiq projects may display them as their own logo, including
+   in a lockup with their name, such as with the package's DogmatiqLockup
+   component. An official Dogmatiq project is one published by Dogmatiq, such as
+   under the "dogmatiq" organization on GitHub, or one that Dogmatiq has given
+   permission to in writing.
+
+Nothing here grants any right to use the Dogmatiq name or logos as a trademark,
+except as these terms allow.
