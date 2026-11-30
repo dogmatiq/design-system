@@ -52,7 +52,7 @@ import { DogmatiqWordmark } from "@dogmatiq/design-system";
 The components are documented in the Storybook. To run it:
 
 ```sh
-pnpm storybook
+make storybook
 ```
 
 ## Contents
