@@ -4,3 +4,4 @@
 .vscode/settings.json
 apm_modules/
 /apm.lock.yaml
+/dist/

@@ -5,7 +5,7 @@
   <img alt="Dogmatiq design-system" src="https://dogmatiq.io/res/img/dynamic/repo/design-system/banner/light.svg" height="44">
 </picture>
 
-Design tokens for Dogmatiq's web interfaces.
+Design tokens and React components for Dogmatiq's web interfaces.
 
 [![Latest version](https://dogmatiq.io/res/img/dynamic/repo/design-system/badge/semver.svg)](https://github.com/dogmatiq/design-system/releases)
 [![Build status](https://dogmatiq.io/res/img/dynamic/repo/design-system/badge/build.svg)](https://github.com/dogmatiq/design-system/actions/workflows/ci.yml)
@@ -38,15 +38,44 @@ Without Tailwind CSS, import the tokens and the fonts:
 @import "@dogmatiq/design-system/fonts.css";
 ```
 
+## Components
+
+The React components need React 19. They're imported from the package itself:
+
+```tsx
+import { DogmatiqLockup, DogmatiqWordmark } from "@dogmatiq/design-system";
+
+<DogmatiqWordmark width={80} />
+<DogmatiqLockup name="example" width={80} />
+```
+
+- `DogmatiqWordmark` — the Dogmatiq wordmark, in the color of the text around
+  it, so it follows the theme. `width` is in pixels, at least 64.
+- `DogmatiqLockup` — the wordmark, a thin rule and the name of a product or
+  repository, drawn from the measurements in the brand guide. `width` is the
+  wordmark's, not the whole lockup's.
+
+Keep one x-height, 11.6% of the wordmark's width, clear around either.
+
 ## Contents
 
 - [`tokens.css`] — the tokens, as CSS custom properties.
 - [`fonts.css`] — the fonts that the tokens name.
 - [`tailwind.css`] — a theme for Tailwind CSS, with classes for the tokens.
+- [`components`] — the React components, which the package builds into `dist`.
+
+## License
+
+The code is under the MIT license. The Dogmatiq wordmark, in [`logos`], isn't:
+it has its own [license][logos license], which allows it to be redistributed
+unaltered as part of this package and displayed through its components.
 
 <!-- references -->
 
+[`components`]: components/
 [`fonts.css`]: tokens/fonts.css
+[`logos`]: logos/
+[logos license]: logos/LICENSE
 [tailwind css]: https://tailwindcss.com
 [`tailwind.css`]: tokens/tailwind.css
 [`tokens.css`]: tokens/tokens.css
