@@ -53,8 +53,9 @@ import { DogmatiqLockup, DogmatiqWordmark } from "@dogmatiq/design-system";
 
 - `DogmatiqWordmark` — the Dogmatiq wordmark, in the color of the text around
   it, so it follows the theme.
-- `DogmatiqLockup` — the wordmark, a thin rule and a name, drawn from the
-  measurements in the brand guide.
+- `DogmatiqLockup` — the Dogmatiq lockup, which pairs the wordmark with a name
+  to show that the name is Dogmatiq's. It's the wordmark, a thin rule and the
+  name, drawn from the measurements in the brand guide.
 
 Both are sized from the font size, like text, so they take the font size
 around them, or a class such as `text-sm` sets it. The lockup's name is at the

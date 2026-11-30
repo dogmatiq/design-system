@@ -10,8 +10,9 @@ export interface DogmatiqLockupProps
 }
 
 /**
- * The Dogmatiq wordmark, a thin rule and a name, drawn from the measurements in
- * the brand guide.
+ * The Dogmatiq lockup, which pairs the wordmark with a name to show that the
+ * name is Dogmatiq's. It's the wordmark, a thin rule and the name, drawn from
+ * the measurements in the brand guide.
  *
  * It's sized from the font size, as the wordmark is, so a class such as
  * "text-sm" or "text-sm md:text-base" sizes it. The name is at the font size,
