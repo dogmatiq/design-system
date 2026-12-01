@@ -33,13 +33,17 @@
 			"types": "./artifacts/dist/components/index.d.ts",
 			"default": "./artifacts/dist/components/index.js"
 		},
+		"./primitive": {
+			"types": "./artifacts/dist/components/primitive/index.d.ts",
+			"default": "./artifacts/dist/components/primitive/index.js"
+		},
 		"./fonts.css": "./tokens/fonts.css",
 		"./tailwind.css": "./tokens/tailwind.css",
 		"./tokens.css": "./tokens/tokens.css"
 	},
 	"files": [
-		"/artifacts/dist/components/*.js",
-		"/artifacts/dist/components/*.d.ts",
+		"/artifacts/dist/components/**/*.js",
+		"/artifacts/dist/components/**/*.d.ts",
 		"/artifacts/dist/logos/*.js",
 		"/artifacts/dist/logos/*.d.ts",
 		"/logos/LICENSE",
