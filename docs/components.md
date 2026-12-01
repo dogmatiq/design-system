@@ -132,7 +132,7 @@ A full-screen dialog whose content is drawn straight onto the page covers the
 page with `--dq-color-surface-overlay` and blurs what's beneath it.
 
 ```
-fixed inset-0 bg-surface-overlay backdrop-blur-sm
+fixed inset-0 border-0 rounded-none shadow-none bg-surface-overlay backdrop-blur-sm
 ```
 
 ## Diagram
