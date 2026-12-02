@@ -213,7 +213,7 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 				show(event.currentTarget);
 			}
 		},
-		onBlur: (event: FocusEvent<HTMLElement>) => {
+		onBlur: () => {
 			show(undefined);
 		},
 		onClick: (event: MouseEvent<HTMLElement>) => {
