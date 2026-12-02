@@ -20,7 +20,10 @@ The format is based on [Keep a Changelog], and this project adheres to
   as a tooltip, is drawn on. Import it from `@dogmatiq/design-system/primitive`.
 - Added the `FloatingLayer` component, which floats content above the page,
   next to an element. Import it from `@dogmatiq/design-system/primitive`.
-- Added `react-dom` as an optional peer dependency, which `FloatingLayer` needs.
+- Added the `Tooltip` component, which explains an element with a short
+  statement that appears next to it.
+- Added `react-dom` as an optional peer dependency, which `FloatingLayer` and
+  `Tooltip` need.
 
 ## [0.1.0] - 2026-12-01
 
