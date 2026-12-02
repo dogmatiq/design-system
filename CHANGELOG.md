@@ -18,6 +18,9 @@ The format is based on [Keep a Changelog], and this project adheres to
   with Tailwind CSS.
 - Added the `FloatingSurface` component, the surface that floating content, such
   as a tooltip, is drawn on. Import it from `@dogmatiq/design-system/primitive`.
+- Added the `FloatingLayer` component, which floats content above the page,
+  next to an element. Import it from `@dogmatiq/design-system/primitive`.
+- Added `react-dom` as an optional peer dependency, which `FloatingLayer` needs.
 
 ## [0.1.0] - 2026-12-01
 
