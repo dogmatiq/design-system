@@ -1,0 +1,77 @@
+import { cloneElement, type ReactElement, useId } from "react";
+import { FloatingSurface } from "./primitive/floating-surface.js";
+import {
+	chainHandlers,
+	FloatingTrigger,
+	type FloatingTriggerHandlers,
+} from "./primitive/floating-trigger.js";
+
+/**
+ * The props that Tooltip sets on its child, or adds its own handlers to. The
+ * child has to pass them on to the DOM element that it draws.
+ */
+export interface TooltipChildProps extends Partial<FloatingTriggerHandlers> {
+	tabIndex?: number;
+	"aria-describedby"?: string;
+}
+
+export interface TooltipProps {
+	/**
+	 * What the tooltip says, as one statement.
+	 */
+	text: string;
+
+	/**
+	 * The one element that the tooltip explains.
+	 */
+	children: ReactElement<TooltipChildProps>;
+}
+
+/**
+ * Tooltip explains an element with a short statement, which appears next to the
+ * element. The element is the tooltip's child.
+ *
+ * ```tsx
+ * <Tooltip text="Some words about the element.">
+ *   <span>Element</span>
+ * </Tooltip>
+ * ```
+ *
+ * The tooltip opens and closes as the content of a `FloatingTrigger` does.
+ *
+ * Tooltip sets `tabIndex={0}` on the child, so that pressing the **Tab** key can
+ * move the keyboard's focus to it. The child can override this by setting an
+ * explicit `tabIndex`.
+ *
+ * While the tooltip is open, its ID is added to the child's `aria-describedby`,
+ * so that a screen reader reads the statement as the child's description.
+ */
+export function Tooltip({ text, children }: TooltipProps) {
+	const id = useId();
+	const own = children.props;
+
+	return (
+		<FloatingTrigger
+			content={
+				<FloatingSurface
+					id={id}
+					role="tooltip"
+					className="max-w-xs px-3 py-2 text-sm wrap-anywhere"
+				>
+					{text}
+				</FloatingSurface>
+			}
+		>
+			{({ open, props }) =>
+				cloneElement(children, {
+					...chainHandlers(own, props),
+					tabIndex: own.tabIndex ?? 0,
+					// The tooltip's ID is added to any that the child names itself.
+					"aria-describedby": open
+						? [own["aria-describedby"], id].filter(Boolean).join(" ")
+						: own["aria-describedby"],
+				})
+			}
+		</FloatingTrigger>
+	);
+}
