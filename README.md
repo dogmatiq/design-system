@@ -58,6 +58,8 @@ the surface that floating content is drawn on:
 import { FloatingSurface } from "@dogmatiq/design-system/primitive";
 ```
 
+`FloatingLayer`, which floats content above the page, also needs React DOM.
+
 The components are documented in the Storybook.
 
 ## Contents
