@@ -49,6 +49,15 @@ from the package itself:
 import { DogmatiqWordmark } from "@dogmatiq/design-system";
 ```
 
+Primitives are the building blocks that other components are made from. The
+package's main import doesn't include them. Import them from
+`@dogmatiq/design-system/primitive` instead. For example, `FloatingSurface` is
+the surface that floating content is drawn on:
+
+```tsx
+import { FloatingSurface } from "@dogmatiq/design-system/primitive";
+```
+
 The components are documented in the Storybook.
 
 ## Contents

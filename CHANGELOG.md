@@ -16,6 +16,8 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 - Added the `DogmatiqWordmark` and `DogmatiqLockup` React components, styled
   with Tailwind CSS.
+- Added the `FloatingSurface` component, the surface that floating content, such
+  as a tooltip, is drawn on. Import it from `@dogmatiq/design-system/primitive`.
 
 ## [0.1.0] - 2026-12-01
 

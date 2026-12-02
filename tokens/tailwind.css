@@ -24,7 +24,7 @@
  * by itself, so without this it wouldn't generate them. Only the components'
  * JavaScript is scanned.
  */
-@source "../artifacts/dist/components/*.js";
+@source "../artifacts/dist/components/**/*.js";
 
 /*
  * The tokens' colors, fonts and shadows, as Tailwind classes. For example,
