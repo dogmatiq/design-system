@@ -30,17 +30,6 @@ running text:     text-accent underline underline-offset-[0.2em]
 list or heading:  text-accent underline-offset-[0.2em] hover:underline
 ```
 
-## Icons
-
-Icons are from [Lucide], or are custom icons that follow Lucide's
-[icon design guide]. An icon for a concept takes the concept's color, such as
-`--dq-color-concept-cluster` for an engine or `--dq-color-concept-projection`
-for a projection.
-
-```
-text-concept-cluster    text-concept-projection
-```
-
 ## Corners
 
 Controls have 0.5 rem corners (Tailwind's `rounded-lg`), and cards have 0.75 rem
@@ -152,7 +141,5 @@ show which way the edges flow.
 
 <!-- references -->
 
-[icon design guide]: https://lucide.dev/contribute/icons/design-principles
-[Lucide]: https://lucide.dev
 [Tailwind theme]: ../tokens/tailwind.css
 [tokens]: ../tokens/tokens.css
