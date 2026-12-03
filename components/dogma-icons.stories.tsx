@@ -10,6 +10,7 @@ import {
 	DogmaMessageEnvelopeIcon,
 	DogmaMessageIcon,
 	DogmaQueueIcon,
+	DogmaSiteIcon,
 } from "./dogma-concept-icons.js";
 import {
 	DogmaHandlerKindIcon,
@@ -55,16 +56,17 @@ interface Card {
 
 const concepts: Card[] = [
 	{ component: "DogmaApplicationIcon", icon: <DogmaApplicationIcon /> },
-	{ component: "DogmaEngineIcon", icon: <DogmaEngineIcon /> },
 	{ component: "DogmaClusterIcon", icon: <DogmaClusterIcon /> },
 	{ component: "DogmaClusterNodeIcon", icon: <DogmaClusterNodeIcon /> },
-	{ component: "DogmaQueueIcon", icon: <DogmaQueueIcon /> },
+	{ component: "DogmaEngineIcon", icon: <DogmaEngineIcon /> },
 	{ component: "DogmaEventStreamIcon", icon: <DogmaEventStreamIcon /> },
-	{ component: "DogmaMessageIcon", icon: <DogmaMessageIcon /> },
 	{
 		component: "DogmaMessageEnvelopeIcon",
 		icon: <DogmaMessageEnvelopeIcon />,
 	},
+	{ component: "DogmaMessageIcon", icon: <DogmaMessageIcon /> },
+	{ component: "DogmaQueueIcon", icon: <DogmaQueueIcon /> },
+	{ component: "DogmaSiteIcon", icon: <DogmaSiteIcon /> },
 ];
 
 const handlerKindCards: Card[] = handlerKinds.map((kind) => ({

@@ -5,6 +5,7 @@ import {
 	Inbox,
 	type LucideProps,
 	Mail,
+	MapPin,
 	MessageSquareText,
 	Network,
 	Waves,
@@ -35,6 +36,23 @@ const Node = createLucideIcon("node", [
 	["path", { d: "M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3", key: "bar" }],
 	["path", { d: "M12 12V8", key: "stem" }],
 ]);
+
+/**
+ * DogmaSiteIcon draws the icon of a site, which is the place that an
+ * application is installed within. The messages of an application carry the
+ * site, so that messages from different installations of the same application
+ * can be told apart.
+ *
+ * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
+ *
+ * > **Rationale:** The icon is a map pin, which marks a place. A site is named
+ * > vaguely on purpose. It might be a region, an environment or a street, so
+ * > an icon of a building or of the globe would suit some sites and not
+ * > others. A pin says only that this is a place.
+ */
+export function DogmaSiteIcon(props: LucideProps) {
+	return <MapPin {...props} />;
+}
 
 /**
  * DogmaApplicationIcon draws the icon of an application, which is a

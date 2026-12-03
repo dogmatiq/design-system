@@ -22,6 +22,8 @@ The format is based on [Keep a Changelog], and this project adheres to
   `DogmaClusterNodeIcon`, `DogmaQueueIcon`, `DogmaEventStreamIcon`,
   `DogmaMessageIcon` and `DogmaMessageEnvelopeIcon`. They are compatible with
   Lucide's icons. Added `lucide-react` as a dependency, which they need.
+- Added `DogmaSiteIcon`, the icon of a site, which is the place that an
+  application is installed within.
 - Added the `FloatingSurface` component, the surface that floating content, such
   as a tooltip, is drawn on. Import it from `@dogmatiq/design-system/primitive`.
 - Added the `FloatingLayer` component, which floats content above the page,
