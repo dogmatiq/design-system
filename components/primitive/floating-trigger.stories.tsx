@@ -22,7 +22,10 @@ export const Default: Story = {
 			</div>
 		),
 	],
-	// The page shows the example's own file, which is what the story renders.
+	// The code block on the documentation page shows the text of the file that
+	// defines Example. Storybook would otherwise build it from the elements that
+	// Example renders, which can't show the function that is FloatingTrigger's
+	// child.
 	parameters: { docs: { source: { code: exampleSource } } },
 	render: () => <Example />,
 };
