@@ -7,10 +7,11 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 <!-- references -->
 
+[bc]: https://github.com/dogmatiq/.github/blob/main/VERSIONING.md#changelogs
 [keep a changelog]: https://keepachangelog.com/en/1.1.0/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
-## [Unreleased]
+## [0.2.0] - 2026-12-03
 
 ### Added
 
@@ -33,8 +34,8 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 ### Changed
 
-- `react` is now a required peer dependency, because the components need it. It
-  was optional.
+- **[BC]** `react` is now a required peer dependency, because the components
+  need it. It was optional.
 
 ## [0.1.0] - 2026-12-01
 
@@ -44,3 +45,4 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 [unreleased]: https://github.com/dogmatiq/design-system
 [0.1.0]: https://github.com/dogmatiq/design-system/releases/tag/v0.1.0
+[0.2.0]: https://github.com/dogmatiq/design-system/releases/tag/v0.2.0
