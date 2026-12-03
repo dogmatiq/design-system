@@ -18,6 +18,15 @@ const preview: Preview = {
 	parameters: {
 		// The theme sets the page's background, so Storybook's own is turned off.
 		backgrounds: { disable: true },
+
+		options: {
+			storySort: {
+				// Everything is sorted by name, except that the primitives, which are
+				// for building components and not for using directly, come last.
+				method: "alphabetical",
+				order: ["*", "Primitive"],
+			},
+		},
 	},
 };
 
