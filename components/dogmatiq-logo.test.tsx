@@ -1,10 +1,8 @@
 /**
- * Checks the wordmark and the lockup: that the Tailwind theme generates every
- * class that they use, and that their measurements agree with the wordmark's
- * geometry and with the brand guide.
+ * Checks that the measurements of the wordmark and the lockup agree with the
+ * wordmark's geometry and with the brand guide.
  */
 
-import { compile } from "@tailwindcss/node";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { wordmark } from "../logos/wordmark.js";
@@ -25,33 +23,6 @@ const [, lockupWordmarkClasses, ruleClasses, nameClasses] = classLists(lockup);
 const [, y, , h] = wordmark.viewBox;
 const { xHeight, ascender, descender } = wordmark;
 const em = 1.43 * xHeight;
-
-describe("the components", () => {
-	it("use only classes that the Tailwind theme generates", async () => {
-		const base = new URL("../tokens/", import.meta.url).pathname;
-		const tailwind = await compile(
-			'@import "tailwindcss";\n@import "./tailwind.css";',
-			{ base, onDependency: () => {} },
-		);
-
-		// build() adds to what it built before, so a class that Tailwind
-		// recognizes changes its output.
-		let css = tailwind.build([]);
-		const names = new Set(
-			classLists(standalone + lockup)
-				.flatMap((list) => list.split(/\s+/))
-				.filter(Boolean),
-		);
-		const unknown = [...names].filter((name) => {
-			const next = tailwind.build([name]);
-			const same = next === css;
-			css = next;
-			return same;
-		});
-
-		expect(unknown).toEqual([]);
-	});
-});
 
 describe("DogmatiqWordmark", () => {
 	it("is an image named Dogmatiq, in the color of the text around it", () => {

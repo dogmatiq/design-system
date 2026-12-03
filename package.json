@@ -69,7 +69,6 @@
 		"@storybook/addon-docs": "^10.6.9",
 		"@storybook/addon-themes": "^10.6.9",
 		"@storybook/react-vite": "^10.6.9",
-		"@tailwindcss/node": "^4.3.5",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
