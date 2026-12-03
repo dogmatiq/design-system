@@ -3,6 +3,7 @@ export {
 	type ButtonProps,
 	type ButtonVariant,
 } from "./button.js";
+export { Card, type CardProps, type CardTone } from "./card.js";
 export {
 	DogmaApplicationIcon,
 	DogmaClusterIcon,

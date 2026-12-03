@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 - Added the `Button` component, in the primary, secondary and danger kinds.
 - Added the `Link` and `InlineLink` components.
+- Added the `Card` component.
 
 ## [0.2.0] - 2026-12-03
 

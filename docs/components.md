@@ -25,21 +25,12 @@ corners (`rounded-xl`). A pill or a circle uses `rounded-full`.
 
 ## Card
 
-A card is filled with `--dq-color-surface-raised`, has 0.75 rem corners, and is
-raised off the page by `--dq-shadow-raised`. It has no border.
-
-```
-bg-surface-raised rounded-xl shadow-raised
-```
-
 A card that is a link gets a 1-pixel outline in `--dq-color-line-subtle` on
-hover. A card that is the target of the URL's fragment, such as `#payments`,
-gets a 1-pixel outline in `--dq-color-line`. Draw the outline as a ring, with
-`box-shadow`, not with `outline`: it takes no space, so the card doesn't move,
-and it can't replace the focus ring.
+hover. Draw the outline as a ring, with `box-shadow`, not with `outline`: it
+takes no space, so the card doesn't move, and it can't replace the focus ring.
 
 ```
-hover:ring-1 hover:ring-line-subtle    target:ring-1 target:ring-line
+hover:ring-1 hover:ring-line-subtle
 ```
 
 ## Field
