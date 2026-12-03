@@ -38,7 +38,13 @@ const preview: Preview = {
 	],
 
 	parameters: {
-		docs: { container: ThemedDocsContainer },
+		docs: {
+			container: ThemedDocsContainer,
+
+			// A story that has a render function would otherwise show that
+			// function's source, as `{ render: () => … }`, as its code.
+			source: { type: "dynamic" },
+		},
 
 		// The theme sets the page's background, so Storybook's own is turned off.
 		backgrounds: { disable: true },

@@ -18,18 +18,6 @@ text:                  text-sm
 headings and figures:  font-semibold
 ```
 
-## Links
-
-A link in the content of a page is `--dq-color-accent`, and its underline is
-0.2 em below the text. In running text it's always underlined, so that color
-isn't the only thing that sets it apart. In a list or a heading, it's
-underlined on hover.
-
-```
-running text:     text-accent underline underline-offset-[0.2em]
-list or heading:  text-accent underline-offset-[0.2em] hover:underline
-```
-
 ## Corners
 
 Controls have 0.5 rem corners (Tailwind's `rounded-lg`), and cards have 0.75 rem
