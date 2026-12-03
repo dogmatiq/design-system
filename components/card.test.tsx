@@ -1,11 +1,11 @@
 /**
- * Checks that a card passes the props of an `article` element on, and adds the
- * classes that it is given.
+ * Checks that a card passes the props of an `article` element on, adds the
+ * classes that it is given, and looks different for each tone.
  */
 
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Card } from "./card.js";
+import { Card, type CardTone } from "./card.js";
 
 describe("Card", () => {
 	it("passes the props of an article element on", () => {
@@ -25,5 +25,20 @@ describe("Card", () => {
 		const html = renderToStaticMarkup(<Card className="w-56">Text</Card>);
 
 		expect(html).toContain("w-56");
+	});
+
+	it("looks different for each tone", () => {
+		const tones: (CardTone | undefined)[] = [
+			undefined,
+			"accent",
+			"warning",
+			"critical",
+		];
+
+		const classes = tones.map((tone) =>
+			renderToStaticMarkup(<Card tone={tone}>Text</Card>),
+		);
+
+		expect(new Set(classes).size).toBe(tones.length);
 	});
 });
