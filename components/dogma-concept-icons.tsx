@@ -1,0 +1,149 @@
+import {
+	Blocks,
+	Cpu,
+	createLucideIcon,
+	Inbox,
+	type LucideProps,
+	Mail,
+	MessageSquareText,
+	Network,
+	Waves,
+} from "lucide-react";
+
+/**
+ * The icon of a node, which is the icon of a cluster with the box of one of its
+ * members filled.
+ */
+const Node = createLucideIcon("node", [
+	[
+		"rect",
+		{ x: "16", y: "16", width: "6", height: "6", rx: "1", key: "box-1" },
+	],
+	[
+		"rect",
+		{
+			x: "2",
+			y: "16",
+			width: "6",
+			height: "6",
+			rx: "1",
+			fill: "currentColor",
+			key: "box-2",
+		},
+	],
+	["rect", { x: "9", y: "2", width: "6", height: "6", rx: "1", key: "box-3" }],
+	["path", { d: "M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3", key: "bar" }],
+	["path", { d: "M12 12V8", key: "stem" }],
+]);
+
+/**
+ * DogmaApplicationIcon draws the icon of an application, which is a
+ * collection of related message handlers that together define the logic for
+ * a specific business domain.
+ *
+ * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
+ *
+ * > **Rationale:** The icon is a set of blocks fitted together, as the handlers
+ * > of an application are parts that make up one whole.
+ */
+export function DogmaApplicationIcon(props: LucideProps) {
+	return <Blocks {...props} />;
+}
+
+/**
+ * DogmaEngineIcon draws the icon of an engine, which is the software that an
+ * application runs on.
+ *
+ * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
+ *
+ * > **Rationale:** The icon is a processor chip. The chip is the part of a
+ * > computer that runs programs, as an engine runs an application.
+ */
+export function DogmaEngineIcon(props: LucideProps) {
+	return <Cpu {...props} />;
+}
+
+/**
+ * DogmaClusterIcon draws the icon of a cluster, which is a group of nodes that
+ * share the work of one application. A node is one running process of an
+ * engine.
+ *
+ * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
+ *
+ * > **Rationale:** The icon is three boxes joined by lines. Each box stands for
+ * > a node, and the lines join the nodes that work together as one cluster.
+ */
+export function DogmaClusterIcon(props: LucideProps) {
+	return <Network {...props} />;
+}
+
+/**
+ * DogmaClusterNodeIcon draws the icon of a node, which is one running process
+ * of an engine, as a member of its cluster.
+ *
+ * It is drawn in Lucide's style, and is compatible with its icons: it takes
+ * their props, `LucideProps`.
+ *
+ * > **Rationale:** The icon is the cluster icon with one of its boxes filled in.
+ * > The filled box is this node, and the empty boxes are the other nodes of its
+ * > cluster, so the icon shows one member standing out within the group.
+ */
+export function DogmaClusterNodeIcon(props: LucideProps) {
+	return <Node {...props} />;
+}
+
+/**
+ * DogmaQueueIcon draws the icon of a queue, which holds the messages that
+ * are waiting to be handled.
+ *
+ * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
+ *
+ * > **Rationale:** The icon is an inbox tray. An inbox is where items wait until
+ * > someone deals with them, as a queue holds messages until they are handled.
+ */
+export function DogmaQueueIcon(props: LucideProps) {
+	return <Inbox {...props} />;
+}
+
+/**
+ * DogmaEventStreamIcon draws the icon of an event stream, which is an
+ * immutable, ordered sequence of events.
+ *
+ * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
+ *
+ * > **Rationale:** The icon is lines of waves, which is how a stream of water
+ * > is drawn. A stream of water moves in one direction, as the events of an
+ * > event stream follow one another in a fixed order.
+ */
+export function DogmaEventStreamIcon(props: LucideProps) {
+	return <Waves {...props} />;
+}
+
+/**
+ * DogmaMessageIcon draws the icon of a message of any kind, which is a
+ * request for an action within an application, or a record of one that has
+ * taken place.
+ *
+ * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
+ *
+ * > **Rationale:** The icon is a speech bubble with lines of text in it, which
+ * > is how interfaces usually draw a message. It stands for the message itself,
+ * > of any kind, and not for the envelope that holds it, which has its own icon.
+ */
+export function DogmaMessageIcon(props: LucideProps) {
+	return <MessageSquareText {...props} />;
+}
+
+/**
+ * DogmaMessageEnvelopeIcon draws the icon of a message envelope, which is a
+ * container for a Dogma message and its meta-data, such as where the message
+ * came from.
+ *
+ * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
+ *
+ * > **Rationale:** The icon is an envelope, as the concept is: a cover that holds
+ * > a message and carries its meta-data.
+ */
+export function DogmaMessageEnvelopeIcon(props: LucideProps) {
+	return <Mail {...props} />;
+}

@@ -16,6 +16,12 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 - Added the `DogmatiqWordmark` and `DogmatiqLockup` React components, styled
   with Tailwind CSS.
+- Added the icons of the concepts of a Dogma system: `DogmaHandlerKindIcon` and
+  `DogmaMessageKindIcon`, for the kinds of handler and message, and
+  `DogmaApplicationIcon`, `DogmaEngineIcon`, `DogmaClusterIcon`,
+  `DogmaClusterNodeIcon`, `DogmaQueueIcon`, `DogmaEventStreamIcon`,
+  `DogmaMessageIcon` and `DogmaMessageEnvelopeIcon`. They are compatible with
+  Lucide's icons. Added `lucide-react` as a dependency, which they need.
 - Added the `FloatingSurface` component, the surface that floating content, such
   as a tooltip, is drawn on. Import it from `@dogmatiq/design-system/primitive`.
 - Added the `FloatingLayer` component, which floats content above the page,
