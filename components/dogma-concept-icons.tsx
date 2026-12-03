@@ -1,5 +1,6 @@
 import {
 	Blocks,
+	ClipboardList,
 	Cpu,
 	createLucideIcon,
 	Inbox,
@@ -108,6 +109,21 @@ export function DogmaClusterIcon(props: LucideProps) {
  */
 export function DogmaClusterNodeIcon(props: LucideProps) {
 	return <Node {...props} />;
+}
+
+/**
+ * DogmaWorkloadIcon draws the icon of a workload, which is a share of an
+ * application's work that one node of a cluster owns. The nodes of a cluster
+ * divide the work of their application between them as workloads.
+ *
+ * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
+ *
+ * > **Rationale:** The icon is a clipboard with a list, which is how work is
+ * > handed to someone to do. A workload is work that has been handed to one
+ * > node.
+ */
+export function DogmaWorkloadIcon(props: LucideProps) {
+	return <ClipboardList {...props} />;
 }
 
 /**

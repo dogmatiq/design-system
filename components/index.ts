@@ -8,6 +8,7 @@ export {
 	DogmaMessageIcon,
 	DogmaQueueIcon,
 	DogmaSiteIcon,
+	DogmaWorkloadIcon,
 } from "./dogma-concept-icons.js";
 export {
 	DogmaHandlerKindIcon,

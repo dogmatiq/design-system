@@ -11,6 +11,7 @@ import {
 	DogmaMessageIcon,
 	DogmaQueueIcon,
 	DogmaSiteIcon,
+	DogmaWorkloadIcon,
 } from "./dogma-concept-icons.js";
 import {
 	DogmaHandlerKindIcon,
@@ -67,6 +68,7 @@ const concepts: Card[] = [
 	{ component: "DogmaMessageIcon", icon: <DogmaMessageIcon /> },
 	{ component: "DogmaQueueIcon", icon: <DogmaQueueIcon /> },
 	{ component: "DogmaSiteIcon", icon: <DogmaSiteIcon /> },
+	{ component: "DogmaWorkloadIcon", icon: <DogmaWorkloadIcon /> },
 ];
 
 const handlerKindCards: Card[] = handlerKinds.map((kind) => ({
