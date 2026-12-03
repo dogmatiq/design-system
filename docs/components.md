@@ -54,27 +54,6 @@ and it can't replace the focus ring.
 hover:ring-1 hover:ring-line-subtle    target:ring-1 target:ring-line
 ```
 
-## Buttons
-
-- **Main button**, for the main thing on a page: filled with
-  `--dq-color-accent`, with text in `--dq-color-surface` at weight 600. On
-  hover, it's filled with the accent mixed 15% with `--dq-color-foreground`.
-  Disabled, it's at 60% opacity.
-- **Secondary button**: the same size as the main button, with no fill and a
-  1-pixel border in `--dq-color-line-subtle`. On hover, the border is
-  `--dq-color-line` and the fill is `--dq-color-surface-raised`.
-- **Tertiary action**: a link, not a button.
-- **Danger button**, for something that can't be undone, such as a deletion: the
-  same size as the main button, filled with `--dq-color-critical-tint`, with
-  text in `--dq-color-critical` at weight 600 and a transparent 1-pixel border.
-  On hover, the border is `--dq-color-critical`. Disabled, it's at 60% opacity.
-
-```
-main:       bg-accent text-surface font-semibold rounded-lg disabled:opacity-60
-secondary:  border border-line-subtle hover:border-line hover:bg-surface-raised rounded-lg
-danger:     bg-critical-tint text-critical font-semibold border border-transparent hover:border-critical rounded-lg disabled:opacity-60
-```
-
 ## Field
 
 A field is a box that the user types into, such as an input or a textarea. It

@@ -7,3 +7,13 @@
  * and a change to a component's classes shows without a build.
  */
 @source "../components";
+
+/*
+ * The canvas of a documentation page shows components on the tokens' surface,
+ * as a story's own page does, because that's what they are designed against.
+ * The rest of the page stays in Storybook's theme. The selector includes the
+ * page's wrapper so that it outranks Storybook's own rule for the canvas.
+ */
+.sbdocs-wrapper .sbdocs-preview {
+	background: var(--dq-color-surface);
+}

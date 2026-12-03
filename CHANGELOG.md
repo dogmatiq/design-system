@@ -11,6 +11,12 @@ The format is based on [Keep a Changelog], and this project adheres to
 [keep a changelog]: https://keepachangelog.com/en/1.1.0/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
+## [Unreleased]
+
+### Added
+
+- Added the `Button` component, in the primary, secondary and danger kinds.
+
 ## [0.2.0] - 2026-12-03
 
 ### Added
