@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FloatingSurface } from "./floating-surface.js";
+import { Example } from "./floating-trigger.example.js";
+import exampleSource from "./floating-trigger.example.tsx?raw";
 import { FloatingTrigger } from "./floating-trigger.js";
 
 const meta = {
@@ -13,25 +14,15 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-	render: () => (
-		<div className="pt-16">
-			<FloatingTrigger
-				content={
-					<FloatingSurface className="px-3 py-2 text-sm">
-						Some content.
-					</FloatingSurface>
-				}
-			>
-				{({ props }) => (
-					<button
-						type="button"
-						{...props}
-						className="rounded-lg border border-line px-3 py-2 text-sm"
-					>
-						Element
-					</button>
-				)}
-			</FloatingTrigger>
-		</div>
-	),
+	// The content floats above its element, so the element is given room.
+	decorators: [
+		(Story) => (
+			<div className="pt-16">
+				<Story />
+			</div>
+		),
+	],
+	// The page shows the example's own file, which is what the story renders.
+	parameters: { docs: { source: { code: exampleSource } } },
+	render: () => <Example />,
 };
