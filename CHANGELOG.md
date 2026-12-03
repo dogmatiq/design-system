@@ -26,6 +26,10 @@ The format is based on [Keep a Changelog], and this project adheres to
   application is installed within.
 - Added `DogmaWorkloadIcon`, the icon of a workload, which is a share of an
   application's work that one node of a cluster owns.
+- Added `DogmaConcurrencyPreferenceIcon`, the icon of a concurrency preference,
+  which is a hint that a handler gives to its engine about handling several
+  messages at once. Its `preference` prop chooses between `maximize` and
+  `minimize`.
 - Added the `FloatingSurface` component, the surface that floating content, such
   as a tooltip, is drawn on. Import it from `@dogmatiq/design-system/primitive`.
 - Added the `FloatingLayer` component, which floats content above the page,

@@ -14,6 +14,10 @@ import {
 	DogmaWorkloadIcon,
 } from "./dogma-concept-icons.js";
 import {
+	concurrencyPreferences,
+	DogmaConcurrencyPreferenceIcon,
+} from "./dogma-concurrency-preference-icon.js";
+import {
 	DogmaHandlerKindIcon,
 	DogmaMessageKindIcon,
 	handlerKinds,
@@ -83,6 +87,14 @@ const messageKindCards: Card[] = messageKinds.map((kind) => ({
 	icon: <DogmaMessageKindIcon kind={kind} />,
 }));
 
+const concurrencyPreferenceCards: Card[] = concurrencyPreferences.map(
+	(preference) => ({
+		component: "DogmaConcurrencyPreferenceIcon",
+		props: `preference="${preference}"`,
+		icon: <DogmaConcurrencyPreferenceIcon preference={preference} />,
+	}),
+);
+
 /** A grid of cards, each linking to the docs of the component that draws its icon. */
 function Cards({ cards }: { cards: Card[] }) {
 	return (
@@ -151,6 +163,16 @@ export const Overview = {
 				icon, which <code>DogmaMessageKindIcon</code> chooses by its{" "}
 				<code>kind</code> prop. <code>DogmaMessageIcon</code>, above, stands for
 				a message of any kind.
+			</Section>
+
+			<Section
+				title="Concurrency preferences"
+				cards={concurrencyPreferenceCards}
+			>
+				An integration or a projection can tell its engine whether to handle
+				several messages at once. Each preference has its own icon, which{" "}
+				<code>DogmaConcurrencyPreferenceIcon</code> chooses by its{" "}
+				<code>preference</code> prop.
 			</Section>
 		</div>
 	),
