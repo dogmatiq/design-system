@@ -16,20 +16,9 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 - Added the `DogmatiqWordmark` and `DogmatiqLockup` React components, styled
   with Tailwind CSS.
-- Added the icons of the concepts of a Dogma system: `DogmaHandlerKindIcon` and
-  `DogmaMessageKindIcon`, for the kinds of handler and message, and
-  `DogmaApplicationIcon`, `DogmaEngineIcon`, `DogmaClusterIcon`,
-  `DogmaClusterNodeIcon`, `DogmaQueueIcon`, `DogmaEventStreamIcon`,
-  `DogmaMessageIcon` and `DogmaMessageEnvelopeIcon`. They are compatible with
-  Lucide's icons. Added `lucide-react` as a dependency, which they need.
-- Added `DogmaSiteIcon`, the icon of a site, which is the place that an
-  application is installed within.
-- Added `DogmaWorkloadIcon`, the icon of a workload, which is a share of an
-  application's work that one node of a cluster owns.
-- Added `DogmaConcurrencyPreferenceIcon`, the icon of a concurrency preference,
-  which is a hint that a handler gives to its engine about handling several
-  messages at once. Its `preference` prop chooses between `maximize` and
-  `minimize`.
+- Added the icons of the concepts of a Dogma system, such as `DogmaEngineIcon`,
+  `DogmaQueueIcon` and `DogmaHandlerKindIcon`. They are compatible with Lucide's
+  icons. Added `lucide-react` as a dependency, which they need.
 - Added the `FloatingSurface` component, the surface that floating content, such
   as a tooltip, is drawn on. Import it from `@dogmatiq/design-system/primitive`.
 - Added the `FloatingLayer` component, which floats content above the page,
