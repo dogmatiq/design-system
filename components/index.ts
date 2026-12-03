@@ -1,4 +1,9 @@
 export {
+	Button,
+	type ButtonProps,
+	type ButtonVariant,
+} from "./button.js";
+export {
 	DogmaApplicationIcon,
 	DogmaClusterIcon,
 	DogmaClusterNodeIcon,
