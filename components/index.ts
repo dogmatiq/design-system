@@ -7,7 +7,14 @@ export {
 	DogmaMessageEnvelopeIcon,
 	DogmaMessageIcon,
 	DogmaQueueIcon,
+	DogmaSiteIcon,
+	DogmaWorkloadIcon,
 } from "./dogma-concept-icons.js";
+export {
+	type ConcurrencyPreference,
+	DogmaConcurrencyPreferenceIcon,
+	type DogmaConcurrencyPreferenceIconProps,
+} from "./dogma-concurrency-preference-icon.js";
 export {
 	DogmaHandlerKindIcon,
 	type DogmaHandlerKindIconProps,
