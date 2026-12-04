@@ -19,12 +19,12 @@ The format is based on [Keep a Changelog], and this project adheres to
 - Added the `Link` and `InlineLink` components.
 - Added the `Card` component.
 - Added the `DarkModeSwitch` component, a switch that chooses the theme of the
-  page, light or dark, and stores the viewer's theme.
-- Added `dogmatiqTheme`, a Vite plugin, and `themeInitScript`, which apply the
-  viewer's stored theme before the page is drawn. Import them from
-  `@dogmatiq/design-system/vite` and `@dogmatiq/design-system/theme-init`. An
-  app that uses `DarkModeSwitch` needs one of them, or the page doesn't
-  remember the viewer's theme.
+  page, light or dark, and stores the viewer's theme in the browser's storage.
+  It doesn't apply the stored theme when a page opens, so an app that uses it
+  must also run `themeInitScript` before the page is drawn, or the page forgets
+  the theme every time it opens. Import `themeInitScript` from
+  `@dogmatiq/design-system/theme-init`, or use `dogmatiqTheme`, a Vite plugin
+  that adds it to the app's pages, from `@dogmatiq/design-system/vite`.
 
 ## [0.2.0] - 2026-12-03
 
