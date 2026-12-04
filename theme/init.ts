@@ -1,22 +1,11 @@
+import { applyStoredTheme } from "./apply-stored-theme.js";
+
 /**
  * The key under which a viewer's theme, light or dark, is kept in the browser's
  * storage. A viewer who hasn't chosen a theme has nothing stored under it, and
  * the page follows the browser's theme.
  */
 export const themeStorageKey = "dogmatiq-theme";
-
-// The text of this function becomes `themeInitScript`, so it must use nothing
-// from outside itself. A script in a page can't reach this module's variables.
-function applyStoredTheme(key: string): void {
-	try {
-		const theme = localStorage.getItem(key);
-		if (theme === "light" || theme === "dark") {
-			document.documentElement.setAttribute("data-theme", theme);
-		}
-	} catch {
-		// Storage can be unavailable. The page then follows the browser's theme.
-	}
-}
 
 /**
  * JavaScript that applies the viewer's stored theme to the page. It sets
