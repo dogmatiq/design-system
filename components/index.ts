@@ -39,6 +39,7 @@ export {
 } from "./dogmatiq-wordmark.js";
 export { InlineLink } from "./inline-link.js";
 export { Link, type LinkProps } from "./link.js";
+export { ThemeToggle, type ThemeToggleProps } from "./theme-toggle.js";
 export {
 	Tooltip,
 	type TooltipChildProps,

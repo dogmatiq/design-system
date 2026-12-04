@@ -18,6 +18,11 @@ The format is based on [Keep a Changelog], and this project adheres to
 - Added the `Button` component, in the primary, secondary and danger kinds.
 - Added the `Link` and `InlineLink` components.
 - Added the `Card` component.
+- Added the `ThemeToggle` component, a button that flips the page between light
+  and dark colors, and keeps the viewer's choice.
+- Added `dogmatiqTheme`, a Vite plugin, and `themeInitScript`, which apply the
+  viewer's choice before the page is drawn. Import them from
+  `@dogmatiq/design-system/vite` and `@dogmatiq/design-system/theme-init`.
 
 ## [0.2.0] - 2026-12-03
 

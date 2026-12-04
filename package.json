@@ -37,6 +37,14 @@
 			"types": "./artifacts/dist/components/primitive/index.d.ts",
 			"default": "./artifacts/dist/components/primitive/index.js"
 		},
+		"./theme-init": {
+			"types": "./artifacts/dist/theme/init.d.ts",
+			"default": "./artifacts/dist/theme/init.js"
+		},
+		"./vite": {
+			"types": "./artifacts/dist/theme/vite.d.ts",
+			"default": "./artifacts/dist/theme/vite.js"
+		},
 		"./fonts.css": "./tokens/fonts.css",
 		"./tailwind.css": "./tokens/tailwind.css",
 		"./tokens.css": "./tokens/tokens.css"
@@ -44,6 +52,8 @@
 	"files": [
 		"/artifacts/dist/components/**/*.js",
 		"/artifacts/dist/components/**/*.d.ts",
+		"/artifacts/dist/theme/*.js",
+		"/artifacts/dist/theme/*.d.ts",
 		"/artifacts/dist/logos/*.js",
 		"/artifacts/dist/logos/*.d.ts",
 		"/logos/LICENSE",

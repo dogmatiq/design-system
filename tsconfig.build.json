@@ -12,5 +12,5 @@
 		"**/*.stories.tsx",
 		"**/*.example.tsx"
 	],
-	"include": ["components", "logos"]
+	"include": ["components", "logos", "theme"]
 }
