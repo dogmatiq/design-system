@@ -1,6 +1,6 @@
 /**
- * Checks that the Vite plugin puts the script that applies the viewer's choice
- * at the start of the head.
+ * Checks that the Vite plugin puts the script that applies the viewer's stored
+ * theme at the start of the head.
  */
 
 import { describe, expect, it } from "vitest";

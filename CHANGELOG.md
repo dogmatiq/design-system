@@ -18,13 +18,13 @@ The format is based on [Keep a Changelog], and this project adheres to
 - Added the `Button` component, in the primary, secondary and danger kinds.
 - Added the `Link` and `InlineLink` components.
 - Added the `Card` component.
-- Added the `DarkModeSwitch` component, a switch that chooses between dark
-  and light colors for the page, and keeps the viewer's choice.
+- Added the `DarkModeSwitch` component, a switch that chooses the theme of the
+  page, light or dark, and stores the viewer's theme.
 - Added `dogmatiqTheme`, a Vite plugin, and `themeInitScript`, which apply the
-  viewer's choice before the page is drawn. Import them from
+  viewer's stored theme before the page is drawn. Import them from
   `@dogmatiq/design-system/vite` and `@dogmatiq/design-system/theme-init`. An
   app that uses `DarkModeSwitch` needs one of them, or the page doesn't
-  remember the viewer's choice.
+  remember the viewer's theme.
 
 ## [0.2.0] - 2026-12-03
 

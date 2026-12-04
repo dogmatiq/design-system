@@ -1,6 +1,6 @@
 /**
  * Checks that a dark mode switch is a switch for dark mode, that it is off while
- * the page is drawn in light colors, and that it adds the classes that it is
+ * the page uses the light theme, and that it adds the classes that it is
  * given.
  */
 
@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { DarkModeSwitch } from "./dark-mode-switch.js";
 
 describe("DarkModeSwitch", () => {
-	it("is a switch for dark mode, which is off in light colors", () => {
+	it("is a switch for dark mode, which is off in the light theme", () => {
 		const html = renderToStaticMarkup(<DarkModeSwitch />);
 
 		expect(html).toContain('role="switch"');

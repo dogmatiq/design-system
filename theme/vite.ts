@@ -14,9 +14,8 @@ export interface DogmatiqThemePlugin {
 }
 
 /**
- * dogmatiqTheme is a Vite plugin that applies the viewer's stored choice of
- * light or dark colors before the page is drawn, so that the page doesn't
- * change colors as it loads. It puts `themeInitScript` at the start of the
+ * dogmatiqTheme is a Vite plugin that applies the viewer's stored theme before
+ * the page is drawn, so that the page doesn't change theme as it loads. It puts `themeInitScript` at the start of the
  * `<head>` of each of the app's pages. An app that uses `DarkModeSwitch` needs
  * it, or another way to run the script.
  *

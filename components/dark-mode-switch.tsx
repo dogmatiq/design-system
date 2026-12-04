@@ -1,12 +1,6 @@
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
-import {
-	type Appearance,
-	choiceToFlip,
-	currentAppearance,
-	keepChoice,
-	systemAppearance,
-} from "../theme/appearance.js";
+import { currentTheme, flipTheme, type Theme } from "../theme/page-theme.js";
 
 export interface DarkModeSwitchProps {
 	/**
@@ -15,7 +9,7 @@ export interface DarkModeSwitchProps {
 	className?: string;
 }
 
-// The switch redraws when the page's colors change: when the browser's
+// The switch redraws when the page's theme changes: when the browser's
 // preference changes, or when anything sets `data-theme`, such as the switch.
 function subscribe(listener: () => void): () => void {
 	const query = window.matchMedia("(prefers-color-scheme: dark)");
@@ -33,55 +27,46 @@ function subscribe(listener: () => void): () => void {
 	};
 }
 
-function flip() {
-	keepChoice(choiceToFlip(currentAppearance(), systemAppearance()));
-}
-
 /**
- * DarkModeSwitch is a switch that chooses between dark and light colors for the
- * page. The page is drawn in dark colors when the switch is on, and in light
- * colors when it is off. Its thumb shows a moon when the switch is on, and a sun
- * when it is off.
+ * DarkModeSwitch is a switch that turns dark mode on or off for the page. Dark
+ * mode draws the page in the dark theme, with a moon on the switch's thumb.
+ * Without it, the page uses the light theme, with a sun on the thumb.
  *
  * ```tsx
  * <DarkModeSwitch />
  * ```
  *
- * A page follows the browser's preference until the viewer clicks the switch. A
- * click changes the page to the other colors, and the switch stores them in this
+ * A page follows the browser's theme until the viewer clicks the switch. A click
+ * changes the page to the other theme, and the switch stores that theme in this
  * browser's storage.
  *
- * The page keeps those colors even if the browser's preference changes. For
+ * The page keeps the stored theme even if the browser's theme changes. For
  * example, say the browser prefers light and the viewer switches the page to
  * dark. The page stays dark when the browser starts to prefer dark, and when it
  * goes back to light.
  *
  * To go back to following the browser, the viewer switches the page to the
- * colors that the browser prefers. The switch then forgets the stored colors,
- * and the page changes colors with the browser again. The switch doesn't show
- * whether the page follows the browser or keeps its own colors.
+ * browser's theme. The switch then forgets the stored theme, and the page
+ * changes theme with the browser again. The switch doesn't show whether the page
+ * follows the browser or keeps its own theme.
  *
- * The switch stores the colors but doesn't read them back, so an app that uses
- * it has to apply them when the page opens, before the page is drawn. Without
- * that, the page forgets the viewer's choice every time it opens. There are two
- * ways to do it:
- *
- * - In a Vite app, add the `dogmatiqTheme` plugin, from
- *   `@dogmatiq/design-system/vite`.
- * - In any other app, put `themeInitScript`, from
- *   `@dogmatiq/design-system/theme-init`, in a `<script>` element at the start
- *   of the `<head>`.
+ * > **Setup is required.** The switch stores the theme in the browser's storage,
+ * > but it doesn't apply the stored theme when a page opens. An app that uses
+ * > the switch has to do that itself, before the page is drawn. Without it, the
+ * > page forgets the stored theme every time it opens. This package provides a
+ * > script and a Vite plugin for it, and the
+ * > [Setup](?path=/docs/darkmodeswitch--setup) page shows how to use them.
  *
  * A DarkModeSwitch takes only `className`.
  */
 export function DarkModeSwitch({ className }: DarkModeSwitchProps) {
-	const appearance = useSyncExternalStore(
+	const theme = useSyncExternalStore(
 		subscribe,
-		currentAppearance,
-		(): Appearance => "light",
+		currentTheme,
+		(): Theme => "light",
 	);
 
-	const dark = appearance === "dark";
+	const dark = theme === "dark";
 	const Icon = dark ? Moon : Sun;
 
 	return (
@@ -90,7 +75,7 @@ export function DarkModeSwitch({ className }: DarkModeSwitchProps) {
 			role="switch"
 			aria-checked={dark}
 			aria-label="Dark mode"
-			onClick={flip}
+			onClick={flipTheme}
 			className={`relative inline-flex h-6 w-11 items-center rounded-full border transition-colors motion-reduce:transition-none ${dark ? "border-accent bg-accent" : "border-line-subtle bg-surface-inset hover:border-line"} ${className ?? ""}`}
 		>
 			<span

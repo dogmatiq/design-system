@@ -1,6 +1,6 @@
 /**
- * Checks that the script that applies the viewer's stored choice sets
- * `data-theme` only for a choice of light or dark, and never throws.
+ * Checks that the script that applies the viewer's stored theme sets
+ * `data-theme` only for the theme light or dark, and never throws.
  */
 
 import { describe, expect, it } from "vitest";
@@ -36,12 +36,12 @@ function run(stored: string | null | "throws"): string | undefined {
 }
 
 describe("themeInitScript", () => {
-	it("applies a stored choice of light or dark", () => {
+	it("applies a stored theme of light or dark", () => {
 		expect(run("light")).toBe("light");
 		expect(run("dark")).toBe("dark");
 	});
 
-	it("applies nothing if there is no choice, or it isn't light or dark", () => {
+	it("applies nothing if there is no stored theme, or it isn't light or dark", () => {
 		expect(run(null)).toBeUndefined();
 		expect(run("auto")).toBeUndefined();
 	});
