@@ -24,14 +24,16 @@ The format is based on [Keep a Changelog], and this project adheres to
 ### Changed
 
 - **[BC]** The package's import paths now match the paths of its files, so that
-  an import shows where the file is:
-  - The theme's CSS moved into `theme`. `@dogmatiq/design-system/tailwind.css`
-    is now `@dogmatiq/design-system/theme/tailwind.css`, and `tokens.css` and
-    `fonts.css` moved the same way.
-  - The components are imported from `@dogmatiq/design-system/components`, not
-    from the package itself, `@dogmatiq/design-system`.
+  an import shows where the file is. Change these imports:
+  - `@dogmatiq/design-system` is now `@dogmatiq/design-system/components`.
   - `@dogmatiq/design-system/primitive` is now
     `@dogmatiq/design-system/components/primitive`.
+  - `@dogmatiq/design-system/tailwind.css` is now
+    `@dogmatiq/design-system/theme/tailwind.css`.
+  - `@dogmatiq/design-system/tokens.css` is now
+    `@dogmatiq/design-system/theme/tokens.css`.
+  - `@dogmatiq/design-system/fonts.css` is now
+    `@dogmatiq/design-system/theme/fonts.css`.
 
 ## [0.2.0] - 2026-12-03
 
