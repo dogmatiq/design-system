@@ -29,25 +29,16 @@
 		"prepack": "tsc -p tsconfig.build.json"
 	},
 	"exports": {
-		".": {
-			"types": "./artifacts/dist/components/index.d.ts",
-			"default": "./artifacts/dist/components/index.js"
-		},
-		"./primitive": {
-			"types": "./artifacts/dist/components/primitive/index.d.ts",
-			"default": "./artifacts/dist/components/primitive/index.js"
-		},
-		"./fonts.css": "./tokens/fonts.css",
-		"./tailwind.css": "./tokens/tailwind.css",
-		"./tokens.css": "./tokens/tokens.css"
+		"./components": "./artifacts/dist/components/index.js",
+		"./components/*": "./artifacts/dist/components/*/index.js",
+		"./theme/init": "./artifacts/dist/theme/init.js",
+		"./theme/vite": "./artifacts/dist/theme/vite.js",
+		"./theme/*.css": "./theme/*.css"
 	},
 	"files": [
-		"/artifacts/dist/components/**/*.js",
-		"/artifacts/dist/components/**/*.d.ts",
-		"/artifacts/dist/logos/*.js",
-		"/artifacts/dist/logos/*.d.ts",
+		"/artifacts/dist",
 		"/logos/LICENSE",
-		"/tokens/*.css"
+		"/theme/*.css"
 	],
 	"dependencies": {
 		"@fontsource-variable/ibm-plex-sans": "^5.3.0",
@@ -73,6 +64,7 @@
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"@vitest/coverage-v8": "^5.1.2",
+		"happy-dom": "^21.0.4",
 		"publint": "^0.3.25",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",

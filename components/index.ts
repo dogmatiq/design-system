@@ -5,6 +5,10 @@ export {
 } from "./button.js";
 export { Card, type CardProps, type CardTone } from "./card.js";
 export {
+	DarkModeSwitch,
+	type DarkModeSwitchProps,
+} from "./dark-mode-switch.js";
+export {
 	DogmaApplicationIcon,
 	DogmaClusterIcon,
 	DogmaClusterNodeIcon,

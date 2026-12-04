@@ -18,6 +18,22 @@ The format is based on [Keep a Changelog], and this project adheres to
 - Added the `Button` component, in the primary, secondary and danger kinds.
 - Added the `Link` and `InlineLink` components.
 - Added the `Card` component.
+- Added the `DarkModeSwitch` component, a switch that chooses the theme of the
+  page, light or dark, and stores the viewer's theme in the browser's storage.
+
+### Changed
+
+- **[BC]** The package's import paths now match the paths of its files, so that
+  an import shows where the file is. Change these imports:
+  - `@dogmatiq/design-system` is now `@dogmatiq/design-system/components`.
+  - `@dogmatiq/design-system/primitive` is now
+    `@dogmatiq/design-system/components/primitive`.
+  - `@dogmatiq/design-system/tailwind.css` is now
+    `@dogmatiq/design-system/theme/tailwind.css`.
+  - `@dogmatiq/design-system/tokens.css` is now
+    `@dogmatiq/design-system/theme/tokens.css`.
+  - `@dogmatiq/design-system/fonts.css` is now
+    `@dogmatiq/design-system/theme/fonts.css`.
 
 ## [0.2.0] - 2026-12-03
 

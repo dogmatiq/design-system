@@ -10,5 +10,5 @@
 		"skipLibCheck": true,
 		"noEmit": true
 	},
-	"include": ["components", "logos", ".storybook"]
+	"include": ["components", "logos", "theme", ".storybook"]
 }

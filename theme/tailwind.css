@@ -5,7 +5,7 @@
  * Import it after Tailwind itself:
  *
  *     @import "tailwindcss";
- *     @import "@dogmatiq/design-system/tailwind.css";
+ *     @import "@dogmatiq/design-system/theme/tailwind.css";
  *
  * To add a color, font or shadow token to the theme, define it in tokens.css,
  * then map it in "@theme inline" below, with "dq-" left out of the new name:

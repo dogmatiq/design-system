@@ -1,0 +1,55 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import * as DarkModeSwitchStories from "./dark-mode-switch.stories";
+
+<Meta of={DarkModeSwitchStories} name="Setup" />
+
+# Setup
+
+`DarkModeSwitch` stores the viewer's theme in the browser's storage, but it
+doesn't apply the stored theme when a page opens. An app that uses the switch
+has to do that itself, before the page is drawn. Without it, the page forgets
+the stored theme every time it opens.
+
+The theme is applied by a small script that sets `data-theme` on the root
+element, which the tokens read. The script has to run in the `<head>`. If it runs
+later, the page is drawn in the browser's theme first, and then changes.
+
+There are three ways to add the script.
+
+## In a Vite app
+
+Add the `dogmatiqTheme` plugin to the Vite configuration:
+
+```ts
+// vite.config.ts
+import { dogmatiqTheme } from "@dogmatiq/design-system/theme/vite";
+
+export default defineConfig({
+  plugins: [dogmatiqTheme()],
+});
+```
+
+The plugin puts the script at the start of the `<head>` of each of the app's
+pages.
+
+## In an app that renders its pages with React on the server
+
+Put `themeInitScript` in a `<script>` element at the start of the `<head>`:
+
+```tsx
+import { themeInitScript } from "@dogmatiq/design-system/theme/init";
+
+<head>
+  <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+  <title>My app</title>
+</head>
+```
+
+React escapes the text between an element's tags, which would break the script,
+so the script is given to `dangerouslySetInnerHTML` instead. That is safe here,
+because `themeInitScript` is a constant and no user input reaches it.
+
+## In an app whose pages are static HTML files
+
+Paste the text of `themeInitScript` into a `<script>` element at the start of
+the `<head>` of each page.

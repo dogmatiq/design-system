@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 const config: StorybookConfig = {
 	framework: "@storybook/react-vite",
-	stories: ["../components/**/*.stories.tsx"],
+	stories: ["../components/**/*.stories.tsx", "../components/**/*.mdx"],
 	addons: ["@storybook/addon-docs", "@storybook/addon-themes"],
 
 	// Tailwind is added here rather than in a vite.config.ts, because the

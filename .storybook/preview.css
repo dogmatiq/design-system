@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../tokens/tailwind.css";
+@import "../theme/tailwind.css";
 
 /*
  * The theme tells Tailwind to look for the components' classes in the built

@@ -28,14 +28,14 @@ tokens and the fonts too:
 
 ```css
 @import "tailwindcss";
-@import "@dogmatiq/design-system/tailwind.css";
+@import "@dogmatiq/design-system/theme/tailwind.css";
 ```
 
 Without Tailwind CSS, import the tokens and the fonts:
 
 ```css
-@import "@dogmatiq/design-system/tokens.css";
-@import "@dogmatiq/design-system/fonts.css";
+@import "@dogmatiq/design-system/theme/tokens.css";
+@import "@dogmatiq/design-system/theme/fonts.css";
 ```
 
 ## Components
@@ -43,35 +43,39 @@ Without Tailwind CSS, import the tokens and the fonts:
 The React components need React 19 and Tailwind CSS 4, with the theme
 imported as above. The theme tells Tailwind where the components' classes are,
 so don't add an `@source` line for this package yourself. Import the components
-from the package itself:
+from `components`:
 
 ```tsx
-import { DogmatiqWordmark } from "@dogmatiq/design-system";
+import { DogmatiqWordmark } from "@dogmatiq/design-system/components";
 ```
 
 Primitives are the building blocks that other components are made from. The
-package's main import doesn't include them. Import them from
-`@dogmatiq/design-system/primitive` instead. For example, `FloatingSurface` is
-the surface that floating content is drawn on:
+`components` import doesn't include them. Import them from
+`components/primitive` instead. For example, `FloatingSurface` is the surface
+that floating content is drawn on:
 
 ```tsx
-import { FloatingSurface } from "@dogmatiq/design-system/primitive";
+import { FloatingSurface } from "@dogmatiq/design-system/components/primitive";
 ```
 
 The components are documented in the Storybook.
 
 ## Contents
 
-- [`tokens.css`] — the tokens, as CSS custom properties.
-- [`fonts.css`] — the fonts that the tokens name.
-- [`tailwind.css`] — a theme for Tailwind CSS, with classes for the tokens.
 - [`components`] — the React components.
+- [`theme`] — the theme, light and dark:
+  - [`tokens.css`] — the tokens, as CSS custom properties.
+  - [`fonts.css`] — the fonts that the tokens name.
+  - [`tailwind.css`] — the theme for Tailwind CSS, with classes for the tokens.
+  - The script and the Vite plugin that apply a viewer's stored theme before the
+    page is drawn, which `DarkModeSwitch` needs.
 
 <!-- references -->
 
 [`components`]: components/
-[`fonts.css`]: tokens/fonts.css
+[`fonts.css`]: theme/fonts.css
 [tailwind css]: https://tailwindcss.com
-[`tailwind.css`]: tokens/tailwind.css
-[`tokens.css`]: tokens/tokens.css
+[`tailwind.css`]: theme/tailwind.css
+[`theme`]: theme/
+[`tokens.css`]: theme/tokens.css
 [vite]: https://vite.dev
