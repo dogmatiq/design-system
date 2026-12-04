@@ -67,7 +67,7 @@ The components are documented in the Storybook.
 - [`tailwind.css`] — a theme for Tailwind CSS, with classes for the tokens.
 - [`components`] — the React components.
 - [`theme`] — the script and the Vite plugin that apply a viewer's choice of
-  light or dark colors before the page is drawn, for `ThemeToggle`.
+  light or dark colors before the page is drawn, which `DarkModeSwitch` needs.
 
 <!-- references -->
 
