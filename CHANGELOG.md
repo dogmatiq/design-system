@@ -23,8 +23,20 @@ The format is based on [Keep a Changelog], and this project adheres to
   It doesn't apply the stored theme when a page opens, so an app that uses it
   must also run `themeInitScript` before the page is drawn, or the page forgets
   the theme every time it opens. Import `themeInitScript` from
-  `@dogmatiq/design-system/theme-init`, or use `dogmatiqTheme`, a Vite plugin
-  that adds it to the app's pages, from `@dogmatiq/design-system/vite`.
+  `@dogmatiq/design-system/theme/init`, or use `dogmatiqTheme`, a Vite plugin
+  that adds it to the app's pages, from `@dogmatiq/design-system/theme/vite`.
+
+### Changed
+
+- **[BC]** The paths that the package is imported from now match the paths of
+  its files, so that an import shows where the file is. The theme's CSS moved
+  into `theme`: `@dogmatiq/design-system/tailwind.css` is now
+  `@dogmatiq/design-system/theme/tailwind.css`, and `tokens.css` and `fonts.css`
+  moved the same way. The components are no longer imported from the package
+  itself, `@dogmatiq/design-system`, but from
+  `@dogmatiq/design-system/components`, and
+  `@dogmatiq/design-system/primitive` is now
+  `@dogmatiq/design-system/components/primitive`.
 
 ## [0.2.0] - 2026-12-03
 

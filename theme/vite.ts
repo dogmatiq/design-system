@@ -21,7 +21,7 @@ export interface DogmatiqThemePlugin {
  *
  * ```ts
  * // vite.config.ts
- * import { dogmatiqTheme } from "@dogmatiq/design-system/vite";
+ * import { dogmatiqTheme } from "@dogmatiq/design-system/theme/vite";
  *
  * export default defineConfig({
  *   plugins: [dogmatiqTheme()],

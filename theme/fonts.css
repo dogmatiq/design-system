@@ -5,8 +5,8 @@
  * The Tailwind theme loads this file. Without the theme, import it beside the
  * tokens:
  *
- *     @import "@dogmatiq/design-system/tokens.css";
- *     @import "@dogmatiq/design-system/fonts.css";
+ *     @import "@dogmatiq/design-system/theme/tokens.css";
+ *     @import "@dogmatiq/design-system/theme/fonts.css";
  */
 
 @import "@fontsource-variable/ibm-plex-sans";

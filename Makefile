@@ -22,7 +22,7 @@ storybook: artifacts/link-dependencies.touch
 	$(JS_EXEC) storybook dev --port 6006
 
 # artifacts/storybook --- Build the Storybook as a static site.
-artifacts/storybook: artifacts/link-dependencies.touch $(JS_SOURCE_FILES) $(shell PATH="$(PATH)" git-find .storybook tokens)
+artifacts/storybook: artifacts/link-dependencies.touch $(JS_SOURCE_FILES) $(shell PATH="$(PATH)" git-find .storybook theme)
 	@rm -rf "$@"
 	$(JS_EXEC) storybook build --output-dir "$@"
 	@touch "$@"

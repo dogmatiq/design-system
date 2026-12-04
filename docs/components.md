@@ -99,5 +99,5 @@ show which way the edges flow.
 
 <!-- references -->
 
-[Tailwind theme]: ../tokens/tailwind.css
-[tokens]: ../tokens/tokens.css
+[Tailwind theme]: ../theme/tailwind.css
+[tokens]: ../theme/tokens.css

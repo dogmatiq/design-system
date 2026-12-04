@@ -22,7 +22,7 @@ Add the `dogmatiqTheme` plugin to the Vite configuration:
 
 ```ts
 // vite.config.ts
-import { dogmatiqTheme } from "@dogmatiq/design-system/vite";
+import { dogmatiqTheme } from "@dogmatiq/design-system/theme/vite";
 
 export default defineConfig({
   plugins: [dogmatiqTheme()],
@@ -37,7 +37,7 @@ pages.
 Put `themeInitScript` in a `<script>` element at the start of the `<head>`:
 
 ```tsx
-import { themeInitScript } from "@dogmatiq/design-system/theme-init";
+import { themeInitScript } from "@dogmatiq/design-system/theme/init";
 
 <head>
   <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
