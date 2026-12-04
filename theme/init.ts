@@ -5,6 +5,19 @@
  */
 export const themeStorageKey = "dogmatiq-theme";
 
+// The text of this function becomes `themeInitScript`, so it must use nothing
+// from outside itself. A script in a page can't reach this module's variables.
+function applyStoredTheme(key: string): void {
+	try {
+		const theme = localStorage.getItem(key);
+		if (theme === "light" || theme === "dark") {
+			document.documentElement.setAttribute("data-theme", theme);
+		}
+	} catch {
+		// Storage can be unavailable. The page then follows the browser's theme.
+	}
+}
+
 /**
  * JavaScript that applies the viewer's stored theme to the page. It sets
  * `data-theme` on the root element, which the tokens read.
@@ -18,9 +31,4 @@ export const themeStorageKey = "dogmatiq-theme";
  * the DarkModeSwitch in the Storybook shows how to add it to a Vite app, to an
  * app that renders its pages with React on the server, and to static HTML pages.
  */
-export const themeInitScript = `try {
-  var theme = localStorage.getItem("${themeStorageKey}");
-  if (theme === "light" || theme === "dark") {
-    document.documentElement.setAttribute("data-theme", theme);
-  }
-} catch (e) {}`;
+export const themeInitScript = `(${applyStoredTheme})(${JSON.stringify(themeStorageKey)})`;
