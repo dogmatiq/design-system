@@ -42,7 +42,7 @@ const Node = createLucideIcon("node", [
  * trailing behind it.
  *
  * The envelope is drawn smaller than Lucide's `Mail`, and is turned 12 degrees
- * about its center. The lines are not turned.
+ * about its center. The lines stay straight.
  */
 const Message = createLucideIcon("message", [
 	[
@@ -192,10 +192,11 @@ export function DogmaEventStreamIcon(props: LucideProps) {
  * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
  *
  * > **Rationale:** The icon is an envelope tilted upward, with two lines
- * > trailing behind it, which is how a message in motion is drawn. A message is
- * > sent from one place to another. The icon stands for the message itself, of
- * > any kind, and not for the envelope that holds it, which has its own icon: an
- * > envelope that is not in motion.
+ * > trailing behind it, so that it looks as if it is moving. A message is sent
+ * > from one place to another, so the icon shows a message on its way, drawn as
+ * > an envelope. The icon stands for the message itself, of any kind. The
+ * > envelope that holds a message has its own icon, an envelope that stays
+ * > still, so the two icons differ by the motion.
  */
 export function DogmaMessageIcon(props: LucideProps) {
 	return <Message {...props} />;
