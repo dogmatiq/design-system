@@ -1,5 +1,5 @@
 import { Moon, Sun } from "lucide-react";
-import { useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { currentTheme, flipTheme, type Theme } from "../theme/page-theme.js";
 
 export interface DarkModeSwitchProps {
@@ -25,6 +25,32 @@ function subscribe(listener: () => void): () => void {
 		query.removeEventListener("change", listener);
 		observer.disconnect();
 	};
+}
+
+// The dimensions of the switch. The thumb sits against one end of the track's
+// inside, and its travel is the rest of the width of the track's inside.
+const trackWidth = "2.75rem";
+const trackBorder = "1px";
+const thumbSize = "1.125rem";
+const thumbInset = "0.125rem";
+const thumbTravel = `calc(${trackWidth} - 2 * ${trackBorder} - ${thumbSize} - 2 * ${thumbInset})`;
+
+// The thumb's position, as a value for the CSS `translate` property.
+const thumbPosition = (dark: boolean) => (dark ? thumbTravel : "0px");
+
+// Slides the thumb to its position for the given state.
+function slideThumb(thumb: HTMLElement, dark: boolean) {
+	if (
+		typeof thumb.animate !== "function" ||
+		window.matchMedia("(prefers-reduced-motion: reduce)").matches
+	) {
+		return;
+	}
+
+	thumb.animate(
+		{ translate: [thumbPosition(!dark), thumbPosition(dark)] },
+		{ duration: 150, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
+	);
 }
 
 /**
@@ -69,6 +95,15 @@ export function DarkModeSwitch({ className }: DarkModeSwitchProps) {
 	const dark = theme === "dark";
 	const Icon = dark ? Moon : Sun;
 
+	const thumb = useRef<HTMLSpanElement>(null);
+	const wasDark = useRef(dark);
+	useLayoutEffect(() => {
+		if (wasDark.current !== dark && thumb.current) {
+			slideThumb(thumb.current, dark);
+		}
+		wasDark.current = dark;
+	}, [dark]);
+
 	return (
 		<button
 			type="button"
@@ -76,11 +111,19 @@ export function DarkModeSwitch({ className }: DarkModeSwitchProps) {
 			aria-checked={dark}
 			aria-label="Dark mode"
 			onClick={flipTheme}
-			className={`relative inline-flex h-6 w-11 items-center rounded-full border transition-colors motion-reduce:transition-none border-line-subtle bg-surface-inset hover:border-line ${className ?? ""}`}
+			style={{ width: trackWidth, borderWidth: trackBorder }}
+			className={`relative inline-flex h-6 items-center rounded-full border transition-colors motion-reduce:transition-none border-line-subtle bg-surface-inset hover:border-line ${className ?? ""}`}
 		>
 			<span
+				ref={thumb}
 				aria-hidden="true"
-				className={`absolute top-0.5 left-0.5 flex size-[18px] items-center justify-center rounded-full bg-surface-raised shadow-sm transition-transform motion-reduce:transition-none ${dark ? "translate-x-5 text-accent" : "text-foreground-subtle"}`}
+				style={{
+					width: thumbSize,
+					height: thumbSize,
+					left: thumbInset,
+					translate: thumbPosition(dark),
+				}}
+				className={`absolute inset-y-0 my-auto flex items-center justify-center rounded-full bg-surface-raised shadow-sm ${dark ? "text-accent" : "text-foreground-subtle"}`}
 			>
 				<Icon className="size-3" />
 			</span>

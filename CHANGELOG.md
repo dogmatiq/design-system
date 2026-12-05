@@ -11,6 +11,13 @@ The format is based on [Keep a Changelog], and this project adheres to
 [keep a changelog]: https://keepachangelog.com/en/1.1.0/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
+## [Unreleased]
+
+### Fixed
+
+- The thumb of `DarkModeSwitch` slid twice in Safari 18 when the page's theme
+  changed. Now it slides once.
+
 ## [0.3.1] - 2026-12-06
 
 ### Changed
