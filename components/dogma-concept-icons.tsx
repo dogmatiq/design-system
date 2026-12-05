@@ -7,7 +7,6 @@ import {
 	type LucideProps,
 	Mail,
 	MapPin,
-	MessageSquareText,
 	Network,
 	Waves,
 } from "lucide-react";
@@ -36,6 +35,38 @@ const Node = createLucideIcon("node", [
 	["rect", { x: "9", y: "2", width: "6", height: "6", rx: "1", key: "box-3" }],
 	["path", { d: "M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3", key: "bar" }],
 	["path", { d: "M12 12V8", key: "stem" }],
+]);
+
+/**
+ * The icon of a message, which is an envelope tilted upward, with two lines
+ * trailing behind it.
+ *
+ * The envelope is drawn smaller than Lucide's `Mail`, and is turned 12 degrees
+ * about its center. The lines are not turned.
+ */
+const Message = createLucideIcon("message", [
+	[
+		"rect",
+		{
+			x: "7.5",
+			y: "6",
+			width: "14.5",
+			height: "12",
+			rx: "2",
+			transform: "rotate(-12 14.75 12)",
+			key: "envelope",
+		},
+	],
+	[
+		"path",
+		{
+			d: "m7.5 8.5 7 4.5 7.5-4.5",
+			transform: "rotate(-12 14.75 12)",
+			key: "flap",
+		},
+	],
+	["path", { d: "M2 12.5h3", key: "trail-1" }],
+	["path", { d: "M3 16h2.5", key: "trail-2" }],
 ]);
 
 /**
@@ -160,12 +191,14 @@ export function DogmaEventStreamIcon(props: LucideProps) {
  *
  * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
  *
- * > **Rationale:** The icon is a speech bubble with lines of text in it, which
- * > is how interfaces usually draw a message. It stands for the message itself,
- * > of any kind, and not for the envelope that holds it, which has its own icon.
+ * > **Rationale:** The icon is an envelope tilted upward, with two lines
+ * > trailing behind it, which is how a message in motion is drawn. A message is
+ * > sent from one place to another. The icon stands for the message itself, of
+ * > any kind, and not for the envelope that holds it, which has its own icon: an
+ * > envelope that is not in motion.
  */
 export function DogmaMessageIcon(props: LucideProps) {
-	return <MessageSquareText {...props} />;
+	return <Message {...props} />;
 }
 
 /**
