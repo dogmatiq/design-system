@@ -15,6 +15,9 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 ### Changed
 
+- `DogmaMessageIcon` is now an envelope tilted upward, with two lines trailing
+  behind it, instead of a speech bubble. The speech bubble looked like a chat
+  message, and the new icon shows a message in motion.
 - `DarkModeSwitch` no longer fills its track with the accent color when dark
   mode is on. The track looks the same on or off, and only the moon in the
   thumb is the accent color.
