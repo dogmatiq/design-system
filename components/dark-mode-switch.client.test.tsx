@@ -2,12 +2,13 @@
 
 /**
  * Checks what a dark mode switch does in a browser: it shows the page's theme,
- * follows the theme as it changes, and changes the page's theme when clicked.
+ * follows the theme as it changes, slides its thumb when the theme changes, and
+ * changes the page's theme when clicked.
  */
 
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { themeStorageKey } from "../theme/init.js";
 import { DarkModeSwitch } from "./dark-mode-switch.js";
 
@@ -17,11 +18,12 @@ import { DarkModeSwitch } from "./dark-mode-switch.js";
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
 /**
- * A fake of the browser's `prefers-color-scheme` setting, which a test can
- * change.
+ * A fake of the browser's `prefers-color-scheme` and `prefers-reduced-motion`
+ * settings, which a test can change.
  */
 class FakeBrowserTheme {
 	dark = false;
+	reducedMotion = false;
 	listeners = new Set<() => void>();
 
 	set(dark: boolean) {
@@ -31,8 +33,8 @@ class FakeBrowserTheme {
 		}
 	}
 
-	matchMedia = () => ({
-		matches: this.dark,
+	matchMedia = (query: string) => ({
+		matches: query.includes("reduced-motion") ? this.reducedMotion : this.dark,
 		addEventListener: (_: string, listener: () => void) => {
 			this.listeners.add(listener);
 		},
@@ -43,11 +45,15 @@ class FakeBrowserTheme {
 }
 
 let browser: FakeBrowserTheme;
+let animate: ReturnType<typeof vi.fn>;
 let container: HTMLElement;
 let root: Root;
 
 beforeEach(() => {
 	browser = new FakeBrowserTheme();
+	animate = vi.fn();
+	HTMLElement.prototype.animate =
+		animate as unknown as typeof HTMLElement.prototype.animate;
 	window.matchMedia = browser.matchMedia as unknown as typeof window.matchMedia;
 	document.documentElement.removeAttribute("data-theme");
 	window.localStorage.clear();
@@ -127,6 +133,46 @@ describe("DarkModeSwitch", () => {
 		expect(on(button)).toBe(false);
 		expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
 		expect(window.localStorage.getItem(themeStorageKey)).toBeNull();
+	});
+
+	it("doesn't slide the thumb when it is first drawn", () => {
+		browser.dark = true;
+		render();
+
+		expect(animate).not.toHaveBeenCalled();
+	});
+
+	it("slides the thumb from where it was to where it is when the theme changes", () => {
+		const button = render();
+		const thumb = button.querySelector("span") as HTMLElement;
+		const off = thumb.style.translate;
+
+		act(() => browser.set(true));
+		const on = thumb.style.translate;
+		expect(on).not.toBe(off);
+		expect(animate).toHaveBeenCalledTimes(1);
+		expect(animate).toHaveBeenLastCalledWith(
+			{ translate: [off, on] },
+			expect.anything(),
+		);
+
+		act(() => browser.set(false));
+		expect(thumb.style.translate).toBe(off);
+		expect(animate).toHaveBeenCalledTimes(2);
+		expect(animate).toHaveBeenLastCalledWith(
+			{ translate: [on, off] },
+			expect.anything(),
+		);
+	});
+
+	it("doesn't slide the thumb when the viewer prefers reduced motion", () => {
+		const button = render();
+		browser.reducedMotion = true;
+
+		act(() => browser.set(true));
+
+		expect(on(button)).toBe(true);
+		expect(animate).not.toHaveBeenCalled();
 	});
 
 	it("stops listening to the browser when it is removed", () => {
