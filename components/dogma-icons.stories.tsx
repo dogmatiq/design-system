@@ -1,5 +1,6 @@
 import { Story, Title } from "@storybook/addon-docs/blocks";
 import type { Meta } from "@storybook/react-vite";
+import { Fragment } from "react";
 import { toId } from "storybook/internal/csf";
 import {
 	DogmaApplicationIcon,
@@ -95,6 +96,22 @@ const concurrencyPreferenceCards: Card[] = concurrencyPreferences.map(
 	}),
 );
 
+/**
+ * The name of a component, which may break into lines before any of its words,
+ * such as before "Preference" in "DogmaConcurrencyPreferenceIcon", so that a
+ * long name stays inside its card.
+ */
+function ComponentName({ name }: { name: string }) {
+	return name.split(/(?=[A-Z])/).map((word, i) => (
+		// The words of a name are in a fixed order, so the index is a stable key.
+		// biome-ignore lint/suspicious/noArrayIndexKey: see above.
+		<Fragment key={i}>
+			{i > 0 && <wbr />}
+			{word}
+		</Fragment>
+	));
+}
+
 /** A grid of cards, each linking to the docs of the component that draws its icon. */
 function Cards({ cards }: { cards: Card[] }) {
 	return (
@@ -108,7 +125,9 @@ function Cards({ cards }: { cards: Card[] }) {
 					className="flex flex-col items-center gap-2 rounded-lg border border-line px-2 py-4 hover:bg-surface-inset"
 				>
 					<span className="*:size-8">{icon}</span>
-					<code className="text-sm underline">{component}</code>
+					<code className="text-center text-sm underline">
+						<ComponentName name={component} />
+					</code>
 					<code className="h-4 text-xs text-foreground-subtlest">{props}</code>
 				</a>
 			))}
