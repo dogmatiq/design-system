@@ -40,9 +40,6 @@ const Node = createLucideIcon("node", [
 /**
  * The icon of a message, which is an envelope tilted upward, with two lines
  * trailing behind it.
- *
- * The envelope is drawn smaller than Lucide's `Mail`, and is turned 12 degrees
- * about its center. The lines stay straight.
  */
 const Message = createLucideIcon("message", [
 	[
