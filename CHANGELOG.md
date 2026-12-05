@@ -11,6 +11,14 @@ The format is based on [Keep a Changelog], and this project adheres to
 [keep a changelog]: https://keepachangelog.com/en/1.1.0/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
+## [Unreleased]
+
+### Changed
+
+- `DarkModeSwitch` no longer fills its track with the accent color when dark
+  mode is on. The track looks the same on or off, and only the moon in the
+  thumb is the accent color.
+
 ## [0.3.0] - 2026-12-05
 
 ### Added
