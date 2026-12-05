@@ -146,9 +146,9 @@ export function DogmaClusterNodeIcon(props: LucideProps) {
  *
  * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
  *
- * > **Rationale:** The icon is a clipboard with a list, which is how work is
- * > handed to someone to do. A workload is work that has been handed to one
- * > node.
+ * > **Rationale:** The icon is a clipboard with a list. A clipboard with a list
+ * > holds the tasks that someone has been given to do, as a workload is the
+ * > work that has been given to one node.
  */
 export function DogmaWorkloadIcon(props: LucideProps) {
 	return <ClipboardList {...props} />;
@@ -173,9 +173,9 @@ export function DogmaQueueIcon(props: LucideProps) {
  *
  * It is compatible with Lucide's icons, and takes their props, `LucideProps`.
  *
- * > **Rationale:** The icon is lines of waves, which is how a stream of water
- * > is drawn. A stream of water moves in one direction, as the events of an
- * > event stream follow one another in a fixed order.
+ * > **Rationale:** The icon is lines of waves on a stream of water. A stream of
+ * > water moves in one direction, as the events of an event stream follow one
+ * > another in a fixed order.
  */
 export function DogmaEventStreamIcon(props: LucideProps) {
 	return <Waves {...props} />;
