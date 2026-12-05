@@ -76,7 +76,7 @@ export function DarkModeSwitch({ className }: DarkModeSwitchProps) {
 			aria-checked={dark}
 			aria-label="Dark mode"
 			onClick={flipTheme}
-			className={`relative inline-flex h-6 w-11 items-center rounded-full border transition-colors motion-reduce:transition-none ${dark ? "border-accent bg-accent" : "border-line-subtle bg-surface-inset hover:border-line"} ${className ?? ""}`}
+			className={`relative inline-flex h-6 w-11 items-center rounded-full border transition-colors motion-reduce:transition-none border-line-subtle bg-surface-inset hover:border-line ${className ?? ""}`}
 		>
 			<span
 				aria-hidden="true"
