@@ -18,6 +18,12 @@ The format is based on [Keep a Changelog], and this project adheres to
 - Added the `tertiary` kind of `Button`, for the least important things to do on
   a page, such as "Reset filters". It has no border until the pointer is over
   it.
+- Added the `variant` prop of `Link`, which draws a link as a `Button` of the
+  `primary`, `secondary` or `tertiary` kind, for a link that sits among other
+  controls. A `Link` without a `variant` is the plain text link that it was.
+- Added the `LinkVariant` and `InlineLinkProps` types. `InlineLink` now takes
+  `InlineLinkProps`, because `LinkProps` has `variant`, which an `InlineLink`
+  doesn't use.
 
 ## [0.3.2] - 2026-12-06
 

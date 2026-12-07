@@ -41,8 +41,8 @@ export {
 	DogmatiqWordmark,
 	type DogmatiqWordmarkProps,
 } from "./dogmatiq-wordmark.js";
-export { InlineLink } from "./inline-link.js";
-export { Link, type LinkProps } from "./link.js";
+export { InlineLink, type InlineLinkProps } from "./inline-link.js";
+export { Link, type LinkProps, type LinkVariant } from "./link.js";
 export {
 	Tooltip,
 	type TooltipChildProps,

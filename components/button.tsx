@@ -3,7 +3,8 @@ import type { ComponentProps } from "react";
 /**
  * The kinds of button.
  *
- * - `primary` is for the main thing to do on a page, such as "Sign in".
+ * - `primary` is for the main thing to do on a page, such as "Sign in". A page
+ *   has at most one.
  * - `secondary` is for the other things to do on the same page.
  * - `tertiary` is for the least important things to do on the same page, such
  *   as "Reset filters". It has no border until the pointer is over it.
@@ -25,40 +26,54 @@ export interface ButtonProps extends ComponentProps<"button"> {
 }
 
 // Each kind's full class names are written out, so that Tailwind finds them.
+// The hover classes are for any control that isn't disabled, and not only for
+// a `button`, because Link draws the same kinds.
 const variants: Record<ButtonVariant, string> = {
 	primary:
-		"border-transparent bg-accent text-surface font-semibold enabled:hover:bg-[color-mix(in_srgb,var(--dq-color-accent)_85%,var(--dq-color-foreground))]",
+		"border-transparent bg-accent text-surface font-semibold not-disabled:hover:bg-[color-mix(in_srgb,var(--dq-color-accent)_85%,var(--dq-color-foreground))]",
 	secondary:
-		"border-line-subtle enabled:hover:border-line enabled:hover:bg-surface-raised",
-	tertiary: "border-transparent enabled:hover:border-line",
+		"border-line-subtle not-disabled:hover:border-line not-disabled:hover:bg-surface-raised",
+	tertiary: "border-transparent not-disabled:hover:border-line",
 	danger:
-		"border-transparent bg-critical-tint text-critical font-semibold enabled:hover:border-critical",
+		"border-transparent bg-critical-tint text-critical font-semibold not-disabled:hover:border-critical",
 };
 
 /**
- * Button is a control that does something when it is pressed, such as sending
- * a form. It comes in four kinds, which `variant` chooses: `primary`,
- * `secondary`, `tertiary` and `danger`.
+ * buttonClasses returns the classes that draw a control as a Button of the
+ * given kind. Button and Link both use them, so that a Link of a kind looks the
+ * same as a Button of that kind.
+ */
+export function buttonClasses(variant: ButtonVariant): string {
+	return `inline-flex items-center justify-center rounded-lg border px-4 py-2 text-sm disabled:opacity-50 ${variants[variant]}`;
+}
+
+/**
+ * Button is a control that does something on the page when it is pressed, such
+ * as sending a form. A control that goes to another page is a Link instead.
+ * Choose between them by what the control does, and choose its look last, with
+ * `variant`. A Link can take the looks of a Button.
  *
  * ```tsx
  * <Button variant="primary">Sign in</Button>
  * ```
  *
- * All four kinds are the same size, so that they sit side by side without one
- * looking larger. A disabled button is paler, and doesn't change when the
- * pointer is over it.
+ * A Button comes in four kinds, which `variant` chooses: `primary`,
+ * `secondary`, `tertiary` and `danger`. All four are the same size, so that
+ * they sit side by side without one looking larger. A page has at most one
+ * `primary` look, counting the `primary` kind of Link, because it marks the
+ * main thing to do on the page.
+ *
+ * A disabled button is paler, and doesn't change when the pointer is over it.
  *
  * Besides `variant`, a Button takes the props of a `button` element, such as
  * `type`, `disabled` and `onClick`. Like a `button` element, it sends the form
  * that it is in, unless its `type` is `"button"`.
- *
- * Don't use a Button to go to another page. Use a link.
  */
 export function Button({ variant, className, children, ...rest }: ButtonProps) {
 	return (
 		<button
 			{...rest}
-			className={`inline-flex items-center justify-center rounded-lg border px-4 py-2 text-sm disabled:opacity-50 ${variants[variant]} ${className ?? ""}`}
+			className={`${buttonClasses(variant)} ${className ?? ""}`}
 		>
 			{children}
 		</button>

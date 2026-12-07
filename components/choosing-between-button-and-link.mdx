@@ -1,0 +1,45 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import * as LinkStories from "./link.stories";
+
+<Meta of={LinkStories} name="Choosing between Button and Link" />
+
+# Choosing between Button and Link
+
+A control either goes to another page or does something on this one. Choose the
+component by that, and choose how it looks afterwards.
+
+## What the control does
+
+- A control that **goes to another page**, or to another place on the same page,
+  is a `Link`. It is an `a` element, so it has an address. The reader can open
+  it in a new tab and copy its address.
+- A control that **does something on the page**, such as sending a form, is a
+  `Button`. It is a `button` element, so it can be disabled, and it sends the
+  form that it is in.
+
+Don't start from the look. A control that goes to another page and is drawn as a
+`button` element is announced as a button, and can't be opened in a new tab.
+
+## How it looks
+
+`variant` chooses the look, and the two components offer the same kinds, so that
+a link and a button of one kind look alike.
+
+- `primary`, `secondary` and `tertiary` are for both.
+- `danger` is for `Button` only.
+- A `Link` without a `variant` is the plain text link, with no box. A `Button`
+  always has a `variant`.
+
+<Canvas of={LinkStories.BesideButtons} />
+
+A boxed link looks like a button, which can hide that it goes to another page.
+Where that matters, such as for the main link of a page, end its text with an
+arrow. The arrow is a child of the `Link`.
+
+<Canvas of={LinkStories.PrimaryWithArrow} />
+
+## One primary look on a page
+
+`primary` marks the main thing to do on a page, so a page has at most one,
+whether it is a `Button` or a `Link`. The other controls on the page use the
+other kinds.
