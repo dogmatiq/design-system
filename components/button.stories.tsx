@@ -18,17 +18,22 @@ export const Secondary: Story = {
 	args: { variant: "secondary", children: "Cancel" },
 };
 
+export const Tertiary: Story = {
+	args: { variant: "tertiary", children: "Reset filters" },
+};
+
 export const Danger: Story = {
 	args: { variant: "danger", children: "Delete project" },
 };
 
-/** The three kinds side by side, each at rest and disabled. */
+/** The four kinds side by side, each at rest and disabled. */
 export const AllKinds: Story = {
 	render: () => (
 		<div className="flex flex-col gap-4">
 			<div className="flex items-center gap-3">
 				<Button variant="primary">Sign in</Button>
 				<Button variant="secondary">Cancel</Button>
+				<Button variant="tertiary">Reset filters</Button>
 				<Button variant="danger">Delete project</Button>
 			</div>
 			<div className="flex items-center gap-3">
@@ -37,6 +42,9 @@ export const AllKinds: Story = {
 				</Button>
 				<Button variant="secondary" disabled>
 					Cancel
+				</Button>
+				<Button variant="tertiary" disabled>
+					Reset filters
 				</Button>
 				<Button variant="danger" disabled>
 					Delete project
