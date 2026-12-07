@@ -4,12 +4,13 @@ import { type ButtonVariant, buttonClasses } from "./button.js";
 /**
  * The kinds of link that are drawn as a Button of the same name.
  *
- * - `primary` is for the main thing to do on a page, when that is going to
- *   another page, such as "Explore". A page has at most one.
- * - `secondary` is for the other places to go from the same page, when the link
- *   sits among other controls, such as "Cancel" beside "Save".
- * - `tertiary` is for the least important places to go from the same page. It
- *   has no border until the pointer is over it.
+ * - `primary` is the place that the reader came to the page to go to, such as
+ *   "Explore". A page has at most one.
+ * - `secondary` is a place beside the primary one that the reader may go to
+ *   instead, such as "Back to the cart" beside "Place order".
+ * - `tertiary` is a place that the reader can ignore without losing anything,
+ *   such as "Continue shopping". It has no border until the pointer is over
+ *   it.
  */
 export type LinkVariant = Exclude<ButtonVariant, "danger">;
 

@@ -56,7 +56,7 @@ export const Secondary: Story = {
 };
 
 export const Tertiary: Story = {
-	args: { variant: "tertiary", href: "#skip", children: "Skip this step" },
+	args: { variant: "tertiary", href: "#shop", children: "Continue shopping" },
 };
 
 /** The kinds of link beside the plain link that has no `variant`. */
@@ -69,8 +69,8 @@ export const AllVariants: Story = {
 			<Link variant="secondary" href="#back">
 				Back
 			</Link>
-			<Link variant="tertiary" href="#skip">
-				Skip this step
+			<Link variant="tertiary" href="#shop">
+				Continue shopping
 			</Link>
 			<Link href="#docs">Documentation</Link>
 		</div>
@@ -79,17 +79,17 @@ export const AllVariants: Story = {
 
 /**
  * A link and a button of the same kind are the same size and look alike, so
- * that they sit in one row. "Cancel" goes back to another page, and "Save"
- * acts on this one.
+ * that they sit in one row. "Back to the cart" goes to another page, and
+ * "Place order" and "Add a gift note" act on this one.
  */
 export const BesideButtons: Story = {
 	render: () => (
 		<div className="flex items-center gap-3">
-			<Button variant="primary">Save</Button>
-			<Link variant="secondary" href="#back">
-				Cancel
+			<Button variant="primary">Place order</Button>
+			<Link variant="secondary" href="#cart">
+				Back to the cart
 			</Link>
-			<Button variant="tertiary">Reset filters</Button>
+			<Button variant="tertiary">Add a gift note</Button>
 		</div>
 	),
 };

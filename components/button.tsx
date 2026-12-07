@@ -3,11 +3,13 @@ import type { ComponentProps } from "react";
 /**
  * The kinds of button.
  *
- * - `primary` is for the main thing to do on a page, such as "Sign in". A page
- *   has at most one.
- * - `secondary` is for the other things to do on the same page.
- * - `tertiary` is for the least important things to do on the same page, such
- *   as "Reset filters". It has no border until the pointer is over it.
+ * - `primary` is the action that the reader came to the page to take, such as
+ *   "Place order". A page has at most one.
+ * - `secondary` is an action beside the primary one that the reader may take
+ *   instead of it, such as "Save for later".
+ * - `tertiary` is an action that the reader can ignore without losing anything,
+ *   such as "Add a gift note". It has no border until the pointer is over
+ *   it.
  * - `danger` is for something that can't be undone, such as a deletion.
  */
 export type ButtonVariant = "primary" | "secondary" | "tertiary" | "danger";

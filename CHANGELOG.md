@@ -15,9 +15,9 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 ### Added
 
-- Added the `tertiary` kind of `Button`, for the least important things to do on
-  a page, such as "Reset filters". It has no border until the pointer is over
-  it.
+- Added the `tertiary` kind of `Button`, for an action that the reader can ignore
+  without losing anything, such as "Add a gift note". It has no border until the
+  pointer is over it.
 - Added the `variant` prop of `Link`, which draws a link as a `Button` of the
   `primary`, `secondary` or `tertiary` kind, for a link that sits among other
   controls. A `Link` without a `variant` is the plain text link that it was.
