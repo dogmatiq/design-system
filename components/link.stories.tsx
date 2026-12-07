@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Button } from "./button.js";
 import { Link } from "./link.js";
 
 const meta: Meta<typeof Link> = {
@@ -28,5 +29,52 @@ export const InList: Story = {
 				<Link href="#second">Another link that is a list item</Link>
 			</li>
 		</ul>
+	),
+};
+
+export const Primary: Story = {
+	args: { variant: "primary", href: "#explore", children: "Explore" },
+};
+
+export const Secondary: Story = {
+	args: { variant: "secondary", href: "#back", children: "Back" },
+};
+
+export const Tertiary: Story = {
+	args: { variant: "tertiary", href: "#skip", children: "Skip this step" },
+};
+
+/** The kinds of link beside the plain link that has no `variant`. */
+export const AllVariants: Story = {
+	render: () => (
+		<div className="flex items-center gap-3 text-sm">
+			<Link variant="primary" href="#explore">
+				Explore
+			</Link>
+			<Link variant="secondary" href="#back">
+				Back
+			</Link>
+			<Link variant="tertiary" href="#skip">
+				Skip this step
+			</Link>
+			<Link href="#docs">Documentation</Link>
+		</div>
+	),
+};
+
+/**
+ * A link and a button of the same kind are the same size and look alike, so
+ * that they sit in one row. "Cancel" goes back to another page, and "Save"
+ * acts on this one.
+ */
+export const BesideButtons: Story = {
+	render: () => (
+		<div className="flex items-center gap-3">
+			<Button variant="primary">Save</Button>
+			<Link variant="secondary" href="#back">
+				Cancel
+			</Link>
+			<Button variant="tertiary">Reset filters</Button>
+		</div>
 	),
 };

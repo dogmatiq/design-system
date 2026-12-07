@@ -1,4 +1,11 @@
-import type { LinkProps } from "./link.js";
+import type { ComponentProps } from "react";
+
+export interface InlineLinkProps extends ComponentProps<"a"> {
+	/**
+	 * Classes to add to the link, for how it fits into the page.
+	 */
+	className?: string;
+}
 
 /**
  * InlineLink takes the reader to another page, or to another place on the same
@@ -16,7 +23,7 @@ import type { LinkProps } from "./link.js";
  * Besides `className`, an InlineLink takes the props of an `a` element, such as
  * `href`.
  */
-export function InlineLink({ className, children, ...rest }: LinkProps) {
+export function InlineLink({ className, children, ...rest }: InlineLinkProps) {
 	return (
 		<a
 			{...rest}
