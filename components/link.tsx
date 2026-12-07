@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import type { ComponentProps } from "react";
 import { type ButtonVariant, buttonClasses } from "./button.js";
 
@@ -6,8 +5,7 @@ import { type ButtonVariant, buttonClasses } from "./button.js";
  * The kinds of link that are drawn as a Button of the same name.
  *
  * - `primary` is for the main thing to do on a page, when that is going to
- *   another page, such as "Explore". It ends in an arrow. A page has at most
- *   one.
+ *   another page, such as "Explore". A page has at most one.
  * - `secondary` is for the other places to go from the same page, when the link
  *   sits among other controls, such as "Cancel" beside "Save".
  * - `tertiary` is for the least important places to go from the same page. It
@@ -52,9 +50,8 @@ export interface LinkProps extends ComponentProps<"a"> {
  * </Link>
  * ```
  *
- * The `primary` kind ends in an arrow, which shows that the control goes to
- * another page. A page has at most one `primary` look, counting the `primary`
- * kind of Button, because it marks the main thing to do on the page.
+ * A page has at most one `primary` look, counting the `primary` kind of
+ * Button, because it marks the main thing to do on the page.
  *
  * Besides `variant` and `className`, a Link takes the props of an `a` element,
  * such as `href`.
@@ -74,9 +71,6 @@ export function Link({ variant, className, children, ...rest }: LinkProps) {
 	return (
 		<a {...rest} className={`${buttonClasses(variant)} ${className ?? ""}`}>
 			{children}
-			{variant === "primary" && (
-				<ArrowRight aria-hidden="true" className="ml-1.5 size-4" />
-			)}
 		</a>
 	);
 }

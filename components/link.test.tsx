@@ -58,16 +58,13 @@ describe("Link with a variant", () => {
 		expect(html).not.toContain("role=");
 	});
 
-	it("ends the primary kind in an arrow, and no other kind", () => {
-		const arrowed = (variant: "primary" | "secondary" | "tertiary") =>
-			renderToStaticMarkup(
-				<Link variant={variant} href="/docs">
-					Text
-				</Link>,
-			).includes("<svg");
+	it("draws only the children that it is given", () => {
+		const html = renderToStaticMarkup(
+			<Link variant="primary" href="/docs">
+				Text
+			</Link>,
+		);
 
-		expect(arrowed("primary")).toBe(true);
-		expect(arrowed("secondary")).toBe(false);
-		expect(arrowed("tertiary")).toBe(false);
+		expect(html).toContain(">Text</a>");
 	});
 });
