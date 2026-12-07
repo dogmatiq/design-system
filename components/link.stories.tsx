@@ -34,7 +34,7 @@ export const InList: Story = {
 };
 
 export const Primary: Story = {
-	args: { variant: "primary", href: "#explore", children: "Explore" },
+	args: { variant: "primary", href: "#checkout", children: "Go to checkout" },
 };
 
 /**
@@ -44,8 +44,8 @@ export const Primary: Story = {
  */
 export const PrimaryWithArrow: Story = {
 	render: () => (
-		<Link variant="primary" href="#explore">
-			Explore
+		<Link variant="primary" href="#checkout">
+			Go to checkout
 			<ArrowRight aria-hidden="true" className="ml-1.5 size-4" />
 		</Link>
 	),
@@ -63,8 +63,8 @@ export const Tertiary: Story = {
 export const AllVariants: Story = {
 	render: () => (
 		<div className="flex items-center gap-3 text-sm">
-			<Link variant="primary" href="#explore">
-				Explore
+			<Link variant="primary" href="#checkout">
+				Go to checkout
 			</Link>
 			<Link variant="secondary" href="#back">
 				Back

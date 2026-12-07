@@ -56,7 +56,7 @@ export function buttonClasses(variant: ButtonVariant): string {
  * `variant`. A Link can take the looks of a Button.
  *
  * ```tsx
- * <Button variant="primary">Sign in</Button>
+ * <Button variant="primary">Place order</Button>
  * ```
  *
  * A Button comes in four kinds, which `variant` chooses: `primary`,
