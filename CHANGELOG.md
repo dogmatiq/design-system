@@ -11,6 +11,14 @@ The format is based on [Keep a Changelog], and this project adheres to
 [keep a changelog]: https://keepachangelog.com/en/1.1.0/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
+## [Unreleased]
+
+### Added
+
+- Added the `tertiary` kind of `Button`, for the least important things to do on
+  a page, such as "Reset filters". It has no border until the pointer is over
+  it.
+
 ## [0.3.2] - 2026-12-06
 
 ### Fixed
