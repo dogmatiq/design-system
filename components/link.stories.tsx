@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ArrowRight } from "lucide-react";
 import { Button } from "./button.js";
 import { Link } from "./link.js";
 
@@ -34,21 +33,7 @@ export const InList: Story = {
 };
 
 export const Primary: Story = {
-	args: { variant: "primary", href: "#explore", children: "Explore" },
-};
-
-/**
- * A boxed link looks like a button, which can hide that it goes to another
- * page. An arrow at the end of its text shows it. The arrow is a child of the
- * link, and `Link` doesn't draw one.
- */
-export const PrimaryWithArrow: Story = {
-	render: () => (
-		<Link variant="primary" href="#explore">
-			Explore
-			<ArrowRight aria-hidden="true" className="ml-1.5 size-4" />
-		</Link>
-	),
+	args: { variant: "primary", href: "#checkout", children: "Go to checkout" },
 };
 
 export const Secondary: Story = {
@@ -56,21 +41,21 @@ export const Secondary: Story = {
 };
 
 export const Tertiary: Story = {
-	args: { variant: "tertiary", href: "#skip", children: "Skip this step" },
+	args: { variant: "tertiary", href: "#shop", children: "Continue shopping" },
 };
 
-/** The kinds of link beside the plain link that has no `variant`. */
+/** The variants of link beside the plain link that has no `variant`. */
 export const AllVariants: Story = {
 	render: () => (
 		<div className="flex items-center gap-3 text-sm">
-			<Link variant="primary" href="#explore">
-				Explore
+			<Link variant="primary" href="#checkout">
+				Go to checkout
 			</Link>
 			<Link variant="secondary" href="#back">
 				Back
 			</Link>
-			<Link variant="tertiary" href="#skip">
-				Skip this step
+			<Link variant="tertiary" href="#shop">
+				Continue shopping
 			</Link>
 			<Link href="#docs">Documentation</Link>
 		</div>
@@ -78,18 +63,18 @@ export const AllVariants: Story = {
 };
 
 /**
- * A link and a button of the same kind are the same size and look alike, so
- * that they sit in one row. "Cancel" goes back to another page, and "Save"
- * acts on this one.
+ * A link and a button of the same variant are the same size and look alike, so
+ * that they sit in one row. "Back to the cart" goes to another page, and
+ * "Place order" and "Add a gift note" act on this one.
  */
 export const BesideButtons: Story = {
 	render: () => (
 		<div className="flex items-center gap-3">
-			<Button variant="primary">Save</Button>
-			<Link variant="secondary" href="#back">
-				Cancel
+			<Button variant="primary">Place order</Button>
+			<Link variant="secondary" href="#cart">
+				Back to the cart
 			</Link>
-			<Button variant="tertiary">Reset filters</Button>
+			<Button variant="tertiary">Add a gift note</Button>
 		</div>
 	),
 };

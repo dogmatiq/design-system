@@ -1,5 +1,6 @@
 import { Canvas, Meta } from "@storybook/addon-docs/blocks";
 import * as LinkStories from "./link.stories";
+import * as StartLinkStories from "./start-link.stories";
 
 <Meta of={LinkStories} name="Choosing between Button and Link" />
 
@@ -10,36 +11,49 @@ component by that, and choose how it looks afterwards.
 
 ## What the control does
 
-- A control that **goes to another page**, or to another place on the same page,
-  is a `Link`. It is an `a` element, so it has an address. The reader can open
-  it in a new tab and copy its address.
-- A control that **does something on the page**, such as sending a form, is a
-  `Button`. It is a `button` element, so it can be disabled, and it sends the
-  form that it is in.
+Choose the component by what the control does, not by how you want it to look.
 
-Don't start from the look. A control that goes to another page and is drawn as a
-`button` element is announced as a button, and can't be opened in a new tab.
+- Use a `Link` for a control that **goes to another page**, or to another place
+  on the same page. It is an `a` element, so it has an address, and the reader
+  can open it in a new tab and copy its address.
+- Use a `Button` for a control that **does something on the page**, such as
+  sending a form. It is a `button` element, so it can be disabled, and it sends
+  the form that it is in.
+
+Don't use a `Button` for a control that goes to another page, even if a button
+is the look that you want. A screen reader announces it as a button, and the
+reader can't open it in a new tab. Use a `Link` with a `variant` instead.
 
 ## How it looks
 
-`variant` chooses the look, and the two components offer the same kinds, so that
-a link and a button of one kind look alike.
+`variant` chooses the look, and the two components offer the same variants, so
+that a link and a button of one variant look alike.
 
 - `primary`, `secondary` and `tertiary` are for both.
 - `danger` is for `Button` only.
-- A `Link` without a `variant` is the plain text link, with no box. A `Button`
-  always has a `variant`.
+- A `Link` without a `variant` is the plain text link. A `Button` always has a
+  `variant`.
 
 <Canvas of={LinkStories.BesideButtons} />
 
-A boxed link looks like a button, which can hide that it goes to another page.
-Where that matters, such as for the main link of a page, end its text with an
-arrow. The arrow is a child of the `Link`.
+## The way into something
 
-<Canvas of={LinkStories.PrimaryWithArrow} />
+Use a `StartLink` for a link, such as "Explore" or "Start now", that takes the
+reader from a page that introduces something into the thing itself. It looks
+like a `primary` link, with an arrow after its text.
+
+<Canvas of={StartLinkStories.Default} />
+
+A link such as "Go to checkout" is partway through something, so use a `Link`
+with `variant="primary"` for it. A control such as "Start migration" starts
+something where the reader is, so use a `primary` `Button` for it.
 
 ## One primary look on a page
 
 `primary` marks the main thing to do on a page, so a page has at most one,
-whether it is a `Button` or a `Link`. The other controls on the page use the
-other kinds.
+whether it is a `Button`, a `Link` or a `StartLink`. The other controls on the
+page use the other variants.
+
+A modal dialog counts on its own, because the reader can't act on the page
+behind it while it is open. So a dialog can have a `primary` look when the page
+behind it has one too.

@@ -2,20 +2,22 @@ import type { ComponentProps } from "react";
 import { type ButtonVariant, buttonClasses } from "./button.js";
 
 /**
- * The kinds of link that are drawn as a Button of the same name.
+ * The variants of Link, each drawn as the Button variant of the same name.
  *
- * - `primary` is for the main thing to do on a page, when that is going to
- *   another page, such as "Explore". A page has at most one.
- * - `secondary` is for the other places to go from the same page, when the link
- *   sits among other controls, such as "Cancel" beside "Save".
- * - `tertiary` is for the least important places to go from the same page. It
- *   has no border until the pointer is over it.
+ * - `primary` is a link, such as "Go to checkout", to the place that the reader
+ *   came to the page or modal dialog to go to. A page or a modal dialog has at
+ *   most one.
+ * - `secondary` is a link, such as "Back to the cart", to a place that the
+ *   reader may go to instead of the primary one.
+ * - `tertiary` is a link, such as "Continue shopping", to a place that the
+ *   reader can ignore without losing anything. It has no border until the
+ *   pointer is over it.
  */
 export type LinkVariant = Exclude<ButtonVariant, "danger">;
 
 export interface LinkProps extends ComponentProps<"a"> {
 	/**
-	 * Which kind of link this is. Without one, the link is plain text.
+	 * Which variant of link this is. Without one, the link is plain text.
 	 */
 	variant?: LinkVariant;
 
@@ -41,17 +43,22 @@ export interface LinkProps extends ComponentProps<"a"> {
  * </li>
  * ```
  *
- * With a `variant`, a Link is drawn as a Button of the same kind, in the same
- * size, for a link that sits among other controls.
+ * With a `variant`, a Link is drawn as a Button of the same variant, in the
+ * same size, for a link that sits among other controls.
  *
  * ```tsx
- * <Link variant="primary" href="/clusters">
- *   Explore
+ * <Link variant="primary" href="/checkout">
+ *   Go to checkout
  * </Link>
  * ```
  *
- * A page has at most one `primary` look, counting the `primary` kind of
- * Button, because it marks the main thing to do on the page.
+ * For a link, such as "Explore", from a page that introduces something into the
+ * thing itself, use StartLink.
+ *
+ * A page has at most one `primary` look, counting StartLink and the `primary`
+ * variant of Button, because it marks the main thing to do on the page. A modal
+ * dialog counts on its own, because the reader can't act on the page behind it
+ * while it is open.
  *
  * Besides `variant` and `className`, a Link takes the props of an `a` element,
  * such as `href`.

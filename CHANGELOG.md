@@ -15,12 +15,15 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 ### Added
 
-- Added the `tertiary` kind of `Button`, for the least important things to do on
-  a page, such as "Reset filters". It has no border until the pointer is over
-  it.
+- Added the `tertiary` variant of `Button`, for an action such as "Add a gift
+  note", which the reader can ignore without losing anything. It has no border
+  until the pointer is over it.
 - Added the `variant` prop of `Link`, which draws a link as a `Button` of the
-  `primary`, `secondary` or `tertiary` kind, for a link that sits among other
+  `primary`, `secondary` or `tertiary` variant, for a link that sits among other
   controls. A `Link` without a `variant` is the plain text link that it was.
+- Added the `StartLink` component, for a link such as "Explore" that takes the
+  reader from a page that introduces something into the thing itself. It is
+  drawn as the `primary` variant of `Link`, with an arrow after its text.
 - Added the `LinkVariant` and `InlineLinkProps` types. `InlineLink` now takes
   `InlineLinkProps`, because `LinkProps` has `variant`, which an `InlineLink`
   doesn't use.
