@@ -46,3 +46,7 @@ with an arrow. The arrow is a child of the `Link`; the `Link` doesn't draw one.
 `primary` marks the main thing to do on a page, so a page has at most one,
 whether it is a `Button` or a `Link`. The other controls on the page use the
 other kinds.
+
+A modal dialog counts on its own, because the reader can't act on the page
+behind it while it is open. So a dialog can have a `primary` look when the page
+behind it has one too.

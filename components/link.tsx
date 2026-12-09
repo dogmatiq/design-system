@@ -4,8 +4,8 @@ import { type ButtonVariant, buttonClasses } from "./button.js";
 /**
  * The kinds of link that are drawn as a Button of the same name.
  *
- * - `primary` is the place that the reader came to the page to go to, such as
- *   "Go to checkout". A page has at most one.
+ * - `primary` is the place that the reader came to the page or modal dialog to
+ *   go to, such as "Go to checkout". A page or a modal dialog has at most one.
  * - `secondary` is a place beside the primary one that the reader may go to
  *   instead, such as "Back to the cart" beside "Go to checkout".
  * - `tertiary` is a place that the reader can ignore without losing anything,
@@ -52,7 +52,9 @@ export interface LinkProps extends ComponentProps<"a"> {
  * ```
  *
  * A page has at most one `primary` look, counting the `primary` kind of
- * Button, because it marks the main thing to do on the page.
+ * Button, because it marks the main thing to do on the page. A modal dialog
+ * counts on its own, because the reader can't act on the page behind it while
+ * it is open.
  *
  * Besides `variant` and `className`, a Link takes the props of an `a` element,
  * such as `href`.
