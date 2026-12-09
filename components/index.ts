@@ -43,6 +43,7 @@ export {
 } from "./dogmatiq-wordmark.js";
 export { InlineLink, type InlineLinkProps } from "./inline-link.js";
 export { Link, type LinkProps, type LinkVariant } from "./link.js";
+export { StartLink, type StartLinkProps } from "./start-link.js";
 export {
 	Tooltip,
 	type TooltipChildProps,

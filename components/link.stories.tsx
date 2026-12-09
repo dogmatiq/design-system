@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ArrowRight } from "lucide-react";
 import { Button } from "./button.js";
 import { Link } from "./link.js";
 
@@ -35,20 +34,6 @@ export const InList: Story = {
 
 export const Primary: Story = {
 	args: { variant: "primary", href: "#checkout", children: "Go to checkout" },
-};
-
-/**
- * A boxed link looks like a button, which can hide that it goes to another
- * page. An arrow at the end of its text shows it. The arrow is a child of the
- * link, and `Link` doesn't draw one.
- */
-export const PrimaryWithArrow: Story = {
-	render: () => (
-		<Link variant="primary" href="#checkout">
-			Go to checkout
-			<ArrowRight aria-hidden="true" className="ml-1.5 size-4" />
-		</Link>
-	),
 };
 
 export const Secondary: Story = {

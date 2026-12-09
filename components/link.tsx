@@ -51,10 +51,13 @@ export interface LinkProps extends ComponentProps<"a"> {
  * </Link>
  * ```
  *
- * A page has at most one `primary` look, counting the `primary` kind of
- * Button, because it marks the main thing to do on the page. A modal dialog
- * counts on its own, because the reader can't act on the page behind it while
- * it is open.
+ * For the link from a page that introduces something into the thing itself,
+ * such as "Explore", use StartLink.
+ *
+ * A page has at most one `primary` look, counting the `primary` kind of Button
+ * and StartLink, because it marks the main thing to do on the page. A modal
+ * dialog counts on its own, because the reader can't act on the page behind it
+ * while it is open.
  *
  * Besides `variant` and `className`, a Link takes the props of an `a` element,
  * such as `href`.

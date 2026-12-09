@@ -63,9 +63,10 @@ export function buttonClasses(variant: ButtonVariant): string {
  * `secondary`, `tertiary` and `danger`. All four are the same size, so that
  * they sit side by side without one looking larger.
  *
- * A page has at most one `primary` look, counting the `primary` kind of Link,
- * because it marks the main thing to do on the page. A modal dialog counts on
- * its own, because the reader can't act on the page behind it while it is open.
+ * A page has at most one `primary` look, counting the `primary` kind of Link
+ * and StartLink, because it marks the main thing to do on the page. A modal
+ * dialog counts on its own, because the reader can't act on the page behind it
+ * while it is open.
  *
  * A disabled button is paler, and doesn't change when the pointer is over it.
  *
