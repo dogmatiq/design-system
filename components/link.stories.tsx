@@ -44,7 +44,7 @@ export const Tertiary: Story = {
 	args: { variant: "tertiary", href: "#shop", children: "Continue shopping" },
 };
 
-/** The kinds of link beside the plain link that has no `variant`. */
+/** The variants of link beside the plain link that has no `variant`. */
 export const AllVariants: Story = {
 	render: () => (
 		<div className="flex items-center gap-3 text-sm">
@@ -63,7 +63,7 @@ export const AllVariants: Story = {
 };
 
 /**
- * A link and a button of the same kind are the same size and look alike, so
+ * A link and a button of the same variant are the same size and look alike, so
  * that they sit in one row. "Back to the cart" goes to another page, and
  * "Place order" and "Add a gift note" act on this one.
  */

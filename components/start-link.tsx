@@ -10,18 +10,18 @@ export interface StartLinkProps extends ComponentProps<"a"> {
 }
 
 /**
- * StartLink takes the reader from a page that introduces something into the
- * thing itself, such as "Explore" or "Start now".
+ * StartLink is a link, such as "Explore" or "Start now", that takes the reader
+ * from a page that introduces something into the thing itself.
  *
  * ```tsx
  * <StartLink href="/applications">Explore</StartLink>
  * ```
  *
- * It is drawn as the `primary` kind of Link, with an arrow after its text, and
- * it counts as the one `primary` look that a page has.
+ * It is drawn as the `primary` variant of Link, with an arrow after its text,
+ * and it counts as the one `primary` look that a page has.
  *
- * For a link partway through something, such as "Go to checkout", use Link with
- * `variant="primary"`.
+ * A link such as "Go to checkout" is partway through something, so use Link
+ * with `variant="primary"` for it.
  *
  * Besides `className`, a StartLink takes the props of an `a` element, such as
  * `href`.

@@ -26,7 +26,7 @@ export const Danger: Story = {
 	args: { variant: "danger", children: "Delete project" },
 };
 
-/** The four kinds side by side, each at rest and disabled. */
+/** The four variants side by side, each at rest and disabled. */
 export const AllKinds: Story = {
 	render: () => (
 		<div className="flex flex-col gap-4">

@@ -1,14 +1,14 @@
 import type { ComponentProps } from "react";
 
 /**
- * The kinds of button.
+ * The variants of Button.
  *
- * - `primary` is the action that the reader came to the page or modal dialog to
- *   take, such as "Place order". A page or a modal dialog has at most one.
- * - `secondary` is an action beside the primary one that the reader may take
- *   instead of it, such as "Save for later".
- * - `tertiary` is an action that the reader can ignore without losing anything,
- *   such as "Add a gift note". It has no border until the pointer is over
+ * - `primary` is the action, such as "Place order", that the reader came to the
+ *   page or modal dialog to take. A page or a modal dialog has at most one.
+ * - `secondary` is an action, such as "Save for later", that the reader may
+ *   take instead of the primary one.
+ * - `tertiary` is an action, such as "Add a gift note", that the reader can
+ *   ignore without losing anything. It has no border until the pointer is over
  *   it.
  * - `danger` is for something that can't be undone, such as a deletion.
  */
@@ -16,7 +16,7 @@ export type ButtonVariant = "primary" | "secondary" | "tertiary" | "danger";
 
 export interface ButtonProps extends ComponentProps<"button"> {
 	/**
-	 * Which kind of button this is.
+	 * Which variant of button this is.
 	 */
 	variant: ButtonVariant;
 
@@ -27,9 +27,9 @@ export interface ButtonProps extends ComponentProps<"button"> {
 	className?: string;
 }
 
-// Each kind's full class names are written out, so that Tailwind finds them.
+// Each variant's full class names are written out, so that Tailwind finds them.
 // The hover classes are for any control that isn't disabled, and not only for
-// a `button`, because Link draws the same kinds.
+// a `button`, because Link draws the same variants.
 const variants: Record<ButtonVariant, string> = {
 	primary:
 		"border-transparent bg-accent text-surface font-semibold not-disabled:hover:bg-[color-mix(in_srgb,var(--dq-color-accent)_85%,var(--dq-color-foreground))]",
@@ -42,8 +42,8 @@ const variants: Record<ButtonVariant, string> = {
 
 /**
  * buttonClasses returns the classes that draw a control as a Button of the
- * given kind. Button and Link both use them, so that a Link of a kind looks the
- * same as a Button of that kind.
+ * given variant. Button and Link both use them, so that a Link of a variant
+ * looks the same as a Button of that variant.
  */
 export function buttonClasses(variant: ButtonVariant): string {
 	return `inline-flex items-center justify-center rounded-lg border px-4 py-2 text-sm disabled:opacity-50 ${variants[variant]}`;
@@ -59,12 +59,12 @@ export function buttonClasses(variant: ButtonVariant): string {
  * <Button variant="primary">Place order</Button>
  * ```
  *
- * A Button comes in four kinds, which `variant` chooses: `primary`,
+ * A Button has four variants, which `variant` chooses: `primary`,
  * `secondary`, `tertiary` and `danger`. All four are the same size, so that
  * they sit side by side without one looking larger.
  *
- * A page has at most one `primary` look, counting the `primary` kind of Link
- * and StartLink, because it marks the main thing to do on the page. A modal
+ * A page has at most one `primary` look, counting StartLink and the `primary`
+ * variant of Link, because it marks the main thing to do on the page. A modal
  * dialog counts on its own, because the reader can't act on the page behind it
  * while it is open.
  *

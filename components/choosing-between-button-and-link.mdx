@@ -26,8 +26,8 @@ reader can't open it in a new tab. Use a `Link` with a `variant` instead.
 
 ## How it looks
 
-`variant` chooses the look, and the two components offer the same kinds, so that
-a link and a button of one kind look alike.
+`variant` chooses the look, and the two components offer the same variants, so
+that a link and a button of one variant look alike.
 
 - `primary`, `secondary` and `tertiary` are for both.
 - `danger` is for `Button` only.
@@ -38,21 +38,21 @@ a link and a button of one kind look alike.
 
 ## The way into something
 
-Use a `StartLink` for the link that takes the reader from a page that introduces
-something into the thing itself, such as "Explore" or "Start now". It looks like
-a `primary` link, with an arrow after its text.
+Use a `StartLink` for a link, such as "Explore" or "Start now", that takes the
+reader from a page that introduces something into the thing itself. It looks
+like a `primary` link, with an arrow after its text.
 
 <Canvas of={StartLinkStories.Default} />
 
-For a link partway through something, such as "Go to checkout", use a `Link`
-with `variant="primary"`. To start something where the reader is, such as
-"Start migration", use a `primary` `Button`.
+A link such as "Go to checkout" is partway through something, so use a `Link`
+with `variant="primary"` for it. A control such as "Start migration" starts
+something where the reader is, so use a `primary` `Button` for it.
 
 ## One primary look on a page
 
 `primary` marks the main thing to do on a page, so a page has at most one,
 whether it is a `Button`, a `Link` or a `StartLink`. The other controls on the
-page use the other kinds.
+page use the other variants.
 
 A modal dialog counts on its own, because the reader can't act on the page
 behind it while it is open. So a dialog can have a `primary` look when the page
