@@ -41,7 +41,6 @@ export interface FloatingTriggerHandlers {
 	onPointerDown: (event: PointerEvent<HTMLElement>) => void;
 	onClick: (event: MouseEvent<HTMLElement>) => void;
 	onFocus: (event: FocusEvent<HTMLElement>) => void;
-	onBlur: (event: FocusEvent<HTMLElement>) => void;
 }
 
 export interface FloatingTriggerProps {
@@ -89,10 +88,6 @@ export function chainHandlers(
 			own.onFocus?.(event);
 			ours.onFocus(event);
 		},
-		onBlur: (event) => {
-			own.onBlur?.(event);
-			ours.onBlur(event);
-		},
 	};
 }
 
@@ -115,8 +110,8 @@ export function chainHandlers(
  * It closes when:
  *
  * - the mouse is no longer within the child or the content,
- * - the focus leaves both the child and the content,
- * - something else is pressed, or
+ * - something else is pressed,
+ * - something else is focused, other than a dialog that the content is in, or
  * - **Escape** is pressed.
  *
  * When content opens, it closes any other content that a FloatingTrigger has
@@ -143,19 +138,6 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 		);
 	}
 
-	/**
-	 * Closes the content when the focus moves out of an element, unless it moves
-	 * to somewhere in the child or the content, such as to a button in the
-	 * content.
-	 */
-	function onFocusMove(next: EventTarget | null, child: Element) {
-		const node = next as Node | null;
-
-		if (!child.contains(node) && !floating.current?.contains(node)) {
-			show(undefined);
-		}
-	}
-
 	useEffect(() => () => window.clearTimeout(timer.current), []);
 
 	// Only one piece of content is open at a time.
@@ -174,7 +156,7 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 		};
 	}, [anchor]);
 
-	// Escape, and a press anywhere else, close it.
+	// Escape closes it, and so does pressing or focusing anything else.
 	useEffect(() => {
 		if (!anchor) {
 			return;
@@ -186,17 +168,26 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 				setAnchor(undefined);
 			}
 		};
-		const onPointerDown = (event: globalThis.PointerEvent) => {
+		const onElsewhere = (event: Event) => {
 			const target = event.target as Node;
 			if (!anchor.contains(target) && !floating.current?.contains(target)) {
 				setAnchor(undefined);
 			}
 		};
+		const onFocusIn = (event: Event) => {
+			// A press in content that is inside a dialog can focus the dialog,
+			// so focusing an element that contains the content doesn't close it.
+			if (!(event.target as Node).contains(floating.current)) {
+				onElsewhere(event);
+			}
+		};
 		document.addEventListener("keydown", onKeyDown);
-		document.addEventListener("pointerdown", onPointerDown);
+		document.addEventListener("pointerdown", onElsewhere);
+		document.addEventListener("focusin", onFocusIn);
 		return () => {
 			document.removeEventListener("keydown", onKeyDown);
-			document.removeEventListener("pointerdown", onPointerDown);
+			document.removeEventListener("pointerdown", onElsewhere);
+			document.removeEventListener("focusin", onFocusIn);
 		};
 	}, [anchor]);
 
@@ -226,9 +217,6 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 				show(event.currentTarget);
 			}
 		},
-		onBlur: (event: FocusEvent<HTMLElement>) => {
-			onFocusMove(event.relatedTarget, event.currentTarget);
-		},
 		onClick: (event: MouseEvent<HTMLElement>) => {
 			// A tap opens it, and a second tap closes it.
 			if (pressedWith.current !== "mouse") {
@@ -242,24 +230,8 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 			{children({ open: anchor !== undefined, props: trigger })}
 			{anchor && (
 				<FloatingLayer anchor={anchor}>
-					{/* biome-ignore lint/a11y/noStaticElementInteractions: the handlers only follow the pointer and the focus, and there's nothing here to operate */}
 					<div
 						ref={floating}
-						// Safari doesn't focus a button that is pressed, and focuses
-						// this element around it instead. Without a tabIndex here, the
-						// focus would leave the content, and the content would close.
-						// The Tab key skips this element.
-						tabIndex={-1}
-						// It isn't something to operate, so it has no focus ring.
-						className="outline-none"
-						onBlur={(event) => {
-							// The focus goes nowhere when the button that has it is
-							// disabled or hidden, such as while it does its work. That
-							// doesn't close the content.
-							if (event.relatedTarget) {
-								onFocusMove(event.relatedTarget, anchor);
-							}
-						}}
 						onPointerEnter={() => window.clearTimeout(timer.current)}
 						onPointerLeave={(event) => {
 							if (event.pointerType === "mouse") {

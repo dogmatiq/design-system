@@ -13,6 +13,17 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 ## [Unreleased]
 
+### Changed
+
+- **[BC]** The content of a `FloatingTrigger` no longer closes just because its
+  child loses the focus, such as when the child is disabled. It closes when
+  something else is focused.
+
+### Removed
+
+- **[BC]** Removed `onBlur` from `FloatingTriggerHandlers`, and so from
+  `TooltipChildProps`, because `FloatingTrigger` doesn't need it any more.
+
 ### Fixed
 
 - Pressing a button in the content of a `FloatingTrigger` could close the

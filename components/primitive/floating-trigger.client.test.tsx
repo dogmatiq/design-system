@@ -2,7 +2,7 @@
 
 /**
  * Checks that the content of a floating trigger stays open while the focus is in
- * its child or in the content, and closes when the focus leaves both.
+ * its child or in the content, and closes when something else is focused.
  */
 
 import { act } from "react";
@@ -49,8 +49,10 @@ beforeEach(() => {
 	root = createRoot(container);
 
 	act(() => {
+		// The trigger is in a dialog, so its content is drawn inside the dialog
+		// too.
 		root.render(
-			<>
+			<dialog open>
 				<FloatingTrigger
 					content={<button type="button">In the content</button>}
 				>
@@ -62,7 +64,7 @@ beforeEach(() => {
 					)}
 				</FloatingTrigger>
 				<button type="button">Elsewhere</button>
-			</>,
+			</dialog>,
 		);
 	});
 
@@ -87,18 +89,27 @@ describe("FloatingTrigger's content", () => {
 		expect(isOpen()).toBe(true);
 	});
 
-	// Safari focuses this element when a button in the content is pressed.
-	it("stays open when the focus moves to the element around it", () => {
-		const around = element("In the content").parentElement as HTMLElement;
-		// Without this attribute, a browser can't focus the element.
-		expect(around.getAttribute("tabindex")).toBe("-1");
+	// A press in the content can focus the dialog that the content is in.
+	it("stays open when the focus moves to a dialog that it is in", () => {
+		const dialog = document.querySelector("dialog") as HTMLDialogElement;
 
 		act(() => {
-			around.focus();
+			dialog.focus();
 			vi.advanceTimersByTime(1000);
 		});
 
-		expect(document.activeElement).toBe(around);
+		expect(document.activeElement).toBe(dialog);
+		expect(isOpen()).toBe(true);
+	});
+
+	// Safari doesn't focus a button that is pressed, so the child can lose the
+	// focus to nothing just before the button is clicked.
+	it("stays open when the child loses the focus to nothing", () => {
+		act(() => {
+			element("First in the child").blur();
+			vi.advanceTimersByTime(1000);
+		});
+
 		expect(isOpen()).toBe(true);
 	});
 
