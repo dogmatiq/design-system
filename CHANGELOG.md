@@ -11,6 +11,14 @@ The format is based on [Keep a Changelog], and this project adheres to
 [keep a changelog]: https://keepachangelog.com/en/1.1.0/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
+## [Unreleased]
+
+### Fixed
+
+- Pressing a button in the content of a `FloatingTrigger` could close the
+  content before the button did anything, because the content closed when the
+  focus moved into it. Moving the focus into the content no longer closes it.
+
 ## [0.4.0] - 2026-12-10
 
 ### Added
