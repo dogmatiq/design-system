@@ -111,7 +111,8 @@ export function chainHandlers(
  *
  * - the mouse is no longer within the child or the content,
  * - something else is pressed,
- * - something else is focused, other than a dialog that the content is in, or
+ * - something else is focused, other than an element that the content is
+ *   inside, such as a dialog, or
  * - **Escape** is pressed.
  *
  * When content opens, it closes any other content that a FloatingTrigger has
@@ -156,7 +157,24 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 		};
 	}, [anchor]);
 
-	// Escape closes it, and so does pressing or focusing anything else.
+	// While the content is open, listen to the whole page for three events that
+	// can close it:
+	//
+	// - "keydown" means that a key was pressed. Escape closes the content.
+	// - "pointerdown" means that a mouse button, finger or pen went down. The
+	//   content closes if that was outside both the child and the content.
+	// - "focusin" means that an element got the focus, so key presses now go to
+	//   it. The content closes if that element is outside both. Unlike the
+	//   "focus" event, "focusin" is passed up to the element's parents, so a
+	//   listener on the document receives it.
+	//
+	// Both of the last two are needed. The Tab key moves the focus without a
+	// "pointerdown", and a click on plain text is a "pointerdown" that usually
+	// doesn't move the focus anywhere.
+	//
+	// The child losing the focus doesn't close the content by itself. In Safari,
+	// clicking a button doesn't focus it, so clicking a button in the content
+	// can take the focus from the child without giving it to anything else.
 	useEffect(() => {
 		if (!anchor) {
 			return;
@@ -177,12 +195,15 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 			closeIfOutside(event.target as Node);
 		};
 		const onFocusIn = (event: globalThis.FocusEvent) => {
-			// When the content is inside a dialog, clicking text in the content
-			// focuses the dialog. That mustn't close the content.
-			if (event.target === floating.current?.closest("dialog")) {
+			const target = event.target as Node;
+			// Clicking something that can't be focused, such as text, focuses the
+			// nearest element around it that can be. For text in the content,
+			// that can be an element that the content is inside, such as a
+			// dialog. The click was in the content, so the content stays open.
+			if (target.contains(floating.current)) {
 				return;
 			}
-			closeIfOutside(event.target as Node);
+			closeIfOutside(target);
 		};
 		document.addEventListener("keydown", onKeyDown);
 		document.addEventListener("pointerdown", onPointerDown);
@@ -194,6 +215,8 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 		};
 	}, [anchor]);
 
+	// These handlers go on the child. They open the content, and they close it
+	// when the mouse leaves or presses the child, or the child is tapped again.
 	const trigger: FloatingTriggerHandlers = {
 		// A finger can't point, and a pen leaves as it lifts, so both are left
 		// to the click that a tap makes.

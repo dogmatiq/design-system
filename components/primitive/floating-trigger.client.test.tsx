@@ -79,6 +79,7 @@ beforeEach(() => {
 afterEach(() => {
 	act(() => root.unmount());
 	document.body.replaceChildren();
+	document.body.removeAttribute("tabindex");
 	vi.useRealTimers();
 });
 
@@ -99,6 +100,20 @@ describe("FloatingTrigger's content", () => {
 		});
 
 		expect(document.activeElement).toBe(dialog);
+		expect(isOpen()).toBe(true);
+	});
+
+	// An app can make the page's body focusable, by giving it a tabindex.
+	// Clicking text in the content then focuses the body.
+	it("stays open when the focus moves to the body of the page", () => {
+		document.body.tabIndex = -1;
+
+		act(() => {
+			document.body.focus();
+			vi.advanceTimersByTime(1000);
+		});
+
+		expect(document.activeElement).toBe(document.body);
 		expect(isOpen()).toBe(true);
 	});
 
