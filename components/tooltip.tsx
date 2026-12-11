@@ -66,7 +66,8 @@ export function Tooltip({ text, children }: TooltipProps) {
 				cloneElement(children, {
 					...chainHandlers(own, props),
 					tabIndex: own.tabIndex ?? 0,
-					// The tooltip's ID is added to any that the anchor names itself.
+					// While the tooltip is open, its ID comes after any that the anchor
+					// sets itself.
 					"aria-describedby": open
 						? [own["aria-describedby"], id].filter(Boolean).join(" ")
 						: own["aria-describedby"],

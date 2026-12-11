@@ -68,7 +68,9 @@ beforeEach(() => {
 		);
 	});
 
-	// A click that no mouse made is a tap, which opens the content.
+	// Focus the anchor, so that the tests can take the focus away from it. Then
+	// click it. No mouse press came before the click, so it counts as a tap,
+	// which opens the content.
 	focus("First in the anchor");
 	act(() => {
 		element("First in the anchor").click();
