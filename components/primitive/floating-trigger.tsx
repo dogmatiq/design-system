@@ -252,7 +252,7 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 			}
 		},
 		onFocus: (event: FocusEvent<HTMLElement>) => {
-			if (hasFocusRing(event.currentTarget)) {
+			if (isFocusedByKeyboard(event.currentTarget)) {
 				show(event.currentTarget);
 			}
 		},
@@ -287,13 +287,18 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 }
 
 /**
- * Returns whether an element has the focus in the way that shows a ring around
- * it, which is by the keyboard, and not by a click.
+ * Returns whether the browser treats an element's focus as coming from the
+ * keyboard, and not from a click.
+ *
+ * The browser decides this with the `:focus-visible` selector. It also matches
+ * a text field however the field got the focus.
  */
-function hasFocusRing(element: Element): boolean {
+function isFocusedByKeyboard(element: Element): boolean {
 	try {
 		return element.matches(":focus-visible");
 	} catch {
+		// The browser doesn't know the selector, so assume the keyboard. That way
+		// the content still opens when the focus moves to the anchor.
 		return true;
 	}
 }
