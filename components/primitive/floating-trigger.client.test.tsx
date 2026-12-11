@@ -89,7 +89,7 @@ describe("FloatingTrigger's content", () => {
 		expect(isOpen()).toBe(true);
 	});
 
-	// A press in the content can focus the dialog that the content is in.
+	// Clicking text in the content focuses the dialog that the content is in.
 	it("stays open when the focus moves to a dialog that it is in", () => {
 		const dialog = document.querySelector("dialog") as HTMLDialogElement;
 
@@ -102,8 +102,8 @@ describe("FloatingTrigger's content", () => {
 		expect(isOpen()).toBe(true);
 	});
 
-	// Safari doesn't focus a button that is pressed, so the child can lose the
-	// focus to nothing just before the button is clicked.
+	// In Safari, clicking a button doesn't focus it. If the child had the focus,
+	// it loses the focus, and nothing else gets it.
 	it("stays open when the child loses the focus to nothing", () => {
 		act(() => {
 			element("First in the child").blur();

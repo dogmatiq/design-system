@@ -177,12 +177,12 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 			closeIfOutside(event.target as Node);
 		};
 		const onFocusIn = (event: globalThis.FocusEvent) => {
-			const target = event.target as Node;
-			// A press in content that is inside a dialog can focus the dialog,
-			// so focusing an element that contains the content doesn't close it.
-			if (!target.contains(floating.current)) {
-				closeIfOutside(target);
+			// When the content is inside a dialog, clicking text in the content
+			// focuses the dialog. That mustn't close the content.
+			if (event.target === floating.current?.closest("dialog")) {
+				return;
 			}
+			closeIfOutside(event.target as Node);
 		};
 		document.addEventListener("keydown", onKeyDown);
 		document.addEventListener("pointerdown", onPointerDown);
