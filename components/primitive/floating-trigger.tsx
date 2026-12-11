@@ -50,7 +50,7 @@ export interface FloatingTriggerProps {
 	content: ReactNode;
 
 	/**
-	 * Returns the anchor, which is the one element that the content is beside.
+	 * Returns the anchor, which is the element that the content appears beside.
 	 * It's given whether the content is open, and the handlers to put on the
 	 * anchor.
 	 */

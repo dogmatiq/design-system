@@ -22,7 +22,7 @@ export interface TooltipProps {
 	text: string;
 
 	/**
-	 * The one element that the tooltip explains.
+	 * The anchor, which is the element that the tooltip explains.
 	 */
 	children: ReactElement<TooltipChildProps>;
 }
