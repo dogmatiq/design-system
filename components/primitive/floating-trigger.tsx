@@ -10,7 +10,7 @@ import {
 } from "react";
 import { FloatingLayer } from "./floating-layer.js";
 
-/** How long, in milliseconds, a mouse rests on an element before its content opens. */
+/** How long, in milliseconds, the mouse pointer stays over an element before its content opens. */
 const openDelay = 300;
 
 /**
@@ -104,15 +104,15 @@ export function chainHandlers(
  *
  * The content opens when:
  *
- * - a mouse rests on the anchor,
- * - the keyboard focuses the anchor, or
+ * - the mouse pointer stays over the anchor for a moment,
+ * - the anchor is focused with the keyboard, or
  * - the anchor is tapped.
  *
  * It closes when:
  *
- * - the mouse is no longer within the anchor or the content,
+ * - the mouse pointer leaves the anchor and the content,
  * - something else is pressed,
- * - something else is focused, other than an element that the content is
+ * - something else is focused, unless it's an element that the content is
  *   inside, such as a dialog, or
  * - **Escape** is pressed.
  *
