@@ -230,8 +230,9 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 	// These handlers go on the anchor. They open the content, and they close it
 	// when the mouse leaves or presses the anchor, or the anchor is tapped again.
 	const trigger: FloatingTriggerHandlers = {
-		// A finger can't point, and a pen leaves as it lifts, so both are left
-		// to the click that a tap makes.
+		// A finger can't hover. A pen can hover on some devices and not on
+		// others, so a pen isn't treated like a mouse either. Both are left to
+		// the click that a tap makes.
 		onPointerEnter: (event: PointerEvent<HTMLElement>) => {
 			if (event.pointerType === "mouse") {
 				show(event.currentTarget, openDelay);
