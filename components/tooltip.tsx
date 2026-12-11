@@ -1,23 +1,22 @@
 import { cloneElement, type ReactElement, useId } from "react";
 import { FloatingSurface } from "./primitive/floating-surface.js";
 import {
-	chainHandlers,
 	FloatingTrigger,
-	type FloatingTriggerHandlers,
+	type FloatingTriggerAnchorProps,
 } from "./primitive/floating-trigger.js";
 
 /**
  * The props that Tooltip sets on its anchor, or adds its own handlers to. The
  * anchor has to pass them on to the DOM element that it draws.
  */
-export interface TooltipChildProps extends Partial<FloatingTriggerHandlers> {
+export interface TooltipChildProps extends FloatingTriggerAnchorProps {
 	tabIndex?: number;
 	"aria-describedby"?: string;
 }
 
 export interface TooltipProps {
 	/**
-	 * What the tooltip says, as one statement.
+	 * The statement that the tooltip makes.
 	 */
 	text: string;
 
@@ -62,9 +61,9 @@ export function Tooltip({ text, children }: TooltipProps) {
 				</FloatingSurface>
 			}
 		>
-			{({ open, props }) =>
+			{({ open, getProps }) =>
 				cloneElement(children, {
-					...chainHandlers(own, props),
+					...getProps(own),
 					tabIndex: own.tabIndex ?? 0,
 					// While the tooltip is open, its ID comes after any that the anchor
 					// sets itself.

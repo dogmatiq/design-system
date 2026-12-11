@@ -1,8 +1,11 @@
 // @vitest-environment happy-dom
 
 /**
- * Checks that the content of a floating trigger stays open while the focus is in
- * its anchor or in the content, and closes when something else is focused.
+ * Checks when the content of a floating trigger opens and closes, for the cases
+ * that matter to the people who use it: how the focus moves in and out of the
+ * content, a mouse press on the anchor, and Escape.
+ *
+ * The events are made by hand, so each test says which real event it stands for.
  */
 
 import { act } from "react";
@@ -28,11 +31,29 @@ function element(text: string): HTMLElement {
 	return found;
 }
 
-/** Moves the focus, and lets long enough pass for the content to close. */
-function focus(text: string) {
+/** Runs something, and lets long enough pass for any timers to finish. */
+function run(action: () => void) {
 	act(() => {
-		element(text).focus();
+		action();
 		vi.advanceTimersByTime(1000);
+	});
+}
+
+/** Moves the focus to the element that has some text. */
+function focus(text: string) {
+	run(() => element(text).focus());
+}
+
+/** Sends a pointer event, as a mouse or a finger sends it. */
+function pointer(
+	text: string,
+	type: "pointerdown" | "pointerover",
+	pointerType: "mouse" | "touch",
+) {
+	run(() => {
+		element(text).dispatchEvent(
+			new PointerEvent(type, { bubbles: true, pointerType, button: 0 }),
+		);
 	});
 }
 
@@ -49,8 +70,8 @@ beforeEach(() => {
 	root = createRoot(container);
 
 	act(() => {
-		// The trigger is in a dialog, so its content is drawn inside the dialog
-		// too.
+		// The triggers are in a dialog, so their content is drawn inside the
+		// dialog too.
 		root.render(
 			<dialog open>
 				<FloatingTrigger
@@ -63,104 +84,146 @@ beforeEach(() => {
 						</span>
 					)}
 				</FloatingTrigger>
+				<FloatingTrigger
+					content={<button type="button">In the other content</button>}
+				>
+					{({ props }) => (
+						<button type="button" {...props}>
+							Other anchor
+						</button>
+					)}
+				</FloatingTrigger>
 				<button type="button">Elsewhere</button>
 			</dialog>,
 		);
-	});
-
-	// Focus the anchor, so that the tests can take the focus away from it. Then
-	// click it. No mouse press came before the click, so it counts as a tap,
-	// which opens the content.
-	focus("First in the anchor");
-	act(() => {
-		element("First in the anchor").click();
-		vi.advanceTimersByTime(1000);
 	});
 });
 
 afterEach(() => {
 	act(() => root.unmount());
 	document.body.replaceChildren();
-	document.body.removeAttribute("tabindex");
 	vi.useRealTimers();
 });
 
 describe("FloatingTrigger's content", () => {
+	it("opens when the anchor is focused with the keyboard", () => {
+		focus("First in the anchor");
+
+		expect(isOpen()).toBe(true);
+	});
+
+	// A mouse press on the anchor focuses it too. The press closes the content,
+	// and that focus must not open it again.
+	it("stays closed when the anchor is focused by a mouse press", () => {
+		pointer("First in the anchor", "pointerdown", "mouse");
+		focus("First in the anchor");
+
+		expect(isOpen()).toBe(false);
+	});
+
+	// A tap is a press by a finger, followed by a click.
+	it("opens when the anchor is tapped, and closes when it's tapped again", () => {
+		pointer("First in the anchor", "pointerdown", "touch");
+		run(() => element("First in the anchor").click());
+		expect(isOpen()).toBe(true);
+
+		pointer("First in the anchor", "pointerdown", "touch");
+		run(() => element("First in the anchor").click());
+		expect(isOpen()).toBe(false);
+	});
+
+	// A browser sends "pointerover" and then "mouseenter" when a pointer reaches an
+	// element. The second one goes to the anchor itself, which is the parent of
+	// the link that this test points at.
+	it("opens when the mouse pointer stays over the anchor, and not for a finger", () => {
+		const anchor = element("First in the anchor").parentElement as HTMLElement;
+		for (const pointerType of ["touch", "mouse"] as const) {
+			pointer("First in the anchor", "pointerover", pointerType);
+			run(() => anchor.dispatchEvent(new MouseEvent("mouseenter")));
+			expect(isOpen()).toBe(pointerType === "mouse");
+		}
+	});
+
+	it("closes when the mouse presses the anchor", () => {
+		focus("First in the anchor");
+		pointer("First in the anchor", "pointerdown", "mouse");
+
+		expect(isOpen()).toBe(false);
+	});
+
+	it("closes when something else is pressed", () => {
+		focus("First in the anchor");
+		pointer("Elsewhere", "pointerdown", "mouse");
+
+		expect(isOpen()).toBe(false);
+	});
+
+	// The same Escape press closes a modal dialog, unless it's prevented.
+	it("closes when Escape is pressed, without the press closing a dialog", () => {
+		focus("First in the anchor");
+		const press = new KeyboardEvent("keydown", {
+			key: "Escape",
+			bubbles: true,
+			cancelable: true,
+		});
+		run(() => document.dispatchEvent(press));
+
+		expect(isOpen()).toBe(false);
+		expect(press.defaultPrevented).toBe(true);
+	});
+
+	it("closes when other content opens", () => {
+		focus("First in the anchor");
+		focus("Other anchor");
+
+		expect(isOpen()).toBe(false);
+	});
+});
+
+describe("FloatingTrigger's content, as the focus moves", () => {
 	it("stays open when the focus moves into it", () => {
+		focus("First in the anchor");
 		focus("In the content");
-
-		expect(isOpen()).toBe(true);
-	});
-
-	// Clicking text in the content focuses the dialog that the content is in.
-	it("stays open when the focus moves to a dialog that it is in", () => {
-		const dialog = document.querySelector("dialog") as HTMLDialogElement;
-
-		act(() => {
-			dialog.focus();
-			vi.advanceTimersByTime(1000);
-		});
-
-		expect(document.activeElement).toBe(dialog);
-		expect(isOpen()).toBe(true);
-	});
-
-	// An app can make the page's body focusable, by giving it a tabindex.
-	// Clicking text in the content then focuses the body.
-	it("stays open when the focus moves to the body of the page", () => {
-		document.body.tabIndex = -1;
-
-		act(() => {
-			document.body.focus();
-			vi.advanceTimersByTime(1000);
-		});
-
-		expect(document.activeElement).toBe(document.body);
-		expect(isOpen()).toBe(true);
-	});
-
-	// In Safari, clicking a button doesn't focus it. If the anchor had the focus,
-	// it loses the focus, and nothing else gets it.
-	it("stays open when the anchor loses the focus to nothing", () => {
-		act(() => {
-			element("First in the anchor").blur();
-			vi.advanceTimersByTime(1000);
-		});
-
-		expect(isOpen()).toBe(true);
-	});
-
-	// A button that is disabled while it does its work loses the focus.
-	it("stays open when a button in it loses the focus to nothing", () => {
-		focus("In the content");
-		act(() => {
-			element("In the content").blur();
-			vi.advanceTimersByTime(1000);
-		});
 
 		expect(isOpen()).toBe(true);
 	});
 
 	it("stays open when the focus moves within the anchor", () => {
+		focus("First in the anchor");
 		focus("Second in the anchor");
 
 		expect(isOpen()).toBe(true);
 	});
 
 	it("stays open when the focus moves from it back to the anchor", () => {
+		focus("First in the anchor");
 		focus("In the content");
 		focus("First in the anchor");
 
 		expect(isOpen()).toBe(true);
 	});
 
+	// Pressing text in the content, or a button in Safari, focuses the nearest
+	// element around it that can be focused. That is the element that holds the
+	// content.
+	it("stays open when the element that holds it is focused", () => {
+		focus("First in the anchor");
+		const holder = element("In the content").parentElement as HTMLElement;
+		run(() => holder.focus());
+
+		expect(document.activeElement).toBe(holder);
+		expect(isOpen()).toBe(true);
+	});
+
 	it("closes when the focus leaves the anchor for somewhere else", () => {
+		focus("First in the anchor");
 		focus("Elsewhere");
 
 		expect(isOpen()).toBe(false);
 	});
 
 	it("closes when the focus leaves the content for somewhere else", () => {
+		focus("First in the anchor");
 		focus("In the content");
 		focus("Elsewhere");
 
