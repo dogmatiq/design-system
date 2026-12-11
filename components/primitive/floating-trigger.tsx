@@ -32,7 +32,7 @@ let closeOpen: (() => void) | undefined;
 let closedAt = Number.NEGATIVE_INFINITY;
 
 /**
- * The event handlers that FloatingTrigger gives to its child, which the child
+ * The event handlers that FloatingTrigger gives to its anchor, which the anchor
  * has to pass on to the DOM element that it draws.
  */
 export interface FloatingTriggerHandlers {
@@ -45,13 +45,14 @@ export interface FloatingTriggerHandlers {
 
 export interface FloatingTriggerProps {
 	/**
-	 * What floats beside the child while it's open.
+	 * What floats beside the anchor while it's open.
 	 */
 	content: ReactNode;
 
 	/**
-	 * Returns the one element that the content is beside, which is the child. It's
-	 * given whether the content is open, and the handlers to put on the child.
+	 * Returns the anchor, which is the one element that the content is beside.
+	 * It's given whether the content is open, and the handlers to put on the
+	 * anchor.
 	 */
 	children: (state: {
 		open: boolean;
@@ -93,7 +94,7 @@ export function chainHandlers(
 
 /**
  * FloatingTrigger floats content next to an element, while the element is
- * pointed at, focused or tapped. The element is the trigger's child.
+ * pointed at, focused or tapped. That element is called the anchor.
  *
  * ```tsx
  * <FloatingTrigger content={<FloatingSurface>Content</FloatingSurface>}>
@@ -103,13 +104,13 @@ export function chainHandlers(
  *
  * The content opens when:
  *
- * - a mouse rests on the child,
- * - the keyboard focuses the child, or
- * - the child is tapped.
+ * - a mouse rests on the anchor,
+ * - the keyboard focuses the anchor, or
+ * - the anchor is tapped.
  *
  * It closes when:
  *
- * - the mouse is no longer within the child or the content,
+ * - the mouse is no longer within the anchor or the content,
  * - something else is pressed,
  * - something else is focused, other than an element that the content is
  *   inside, such as a dialog, or
@@ -157,28 +158,14 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 		};
 	}, [anchor]);
 
-	// While the content is open, listen to the whole page for three events that
-	// can close it:
-	//
-	// - "keydown" means that a key was pressed. Escape closes the content.
-	// - "pointerdown" means that a mouse button, finger or pen went down. The
-	//   content closes if that was outside both the child and the content.
-	// - "focusin" means that an element got the focus, so key presses now go to
-	//   it. The content closes if that element is outside both. Unlike the
-	//   "focus" event, "focusin" is passed up to the element's parents, so a
-	//   listener on the document receives it.
-	//
-	// Both of the last two are needed. The Tab key moves the focus without a
-	// "pointerdown", and a click on plain text is a "pointerdown" that usually
-	// doesn't move the focus anywhere.
-	//
-	// The child losing the focus doesn't close the content by itself. In Safari,
-	// clicking a button doesn't focus it, so clicking a button in the content
-	// can take the focus from the child without giving it to anything else.
+	// While the content is open, listen to the whole page for the events that
+	// close it.
 	useEffect(() => {
 		if (!anchor) {
 			return;
 		}
+
+		// "keydown" is sent when a key is pressed.
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key === "Escape") {
 				// So that the same press doesn't also close a modal dialog.
@@ -186,25 +173,50 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 				setAnchor(undefined);
 			}
 		};
+
+		// Closes the content, unless the target is the anchor, the content, or
+		// something inside either of them.
 		const closeIfOutside = (target: Node) => {
 			if (!anchor.contains(target) && !floating.current?.contains(target)) {
 				setAnchor(undefined);
 			}
 		};
+
+		// "pointerdown" is sent when a mouse button, finger or pen goes down, so
+		// this closes the content when something else is pressed.
+		//
+		// The "focusin" listener below can't do this alone, because pressing text
+		// that can't be focused doesn't move the focus to the text.
 		const onPointerDown = (event: globalThis.PointerEvent) => {
 			closeIfOutside(event.target as Node);
 		};
+
+		// "focusin" is sent when an element gets the focus, which means that key
+		// presses now go to it. This closes the content when the focus moves
+		// somewhere else, such as when the Tab key is pressed. That isn't a
+		// "pointerdown", so the listener above doesn't see it.
+		//
+		// Unlike the "focus" event, "focusin" is passed up to the element's
+		// parents, so a listener on the document receives it.
+		//
+		// The content isn't closed when the anchor loses the focus, because in
+		// Safari that happens when a button in the content is pressed. Safari
+		// doesn't focus a button when it's pressed, so the focus goes to no
+		// element at all, and the content would close before the button's click.
 		const onFocusIn = (event: globalThis.FocusEvent) => {
 			const target = event.target as Node;
-			// Clicking something that can't be focused, such as text, focuses the
-			// nearest element around it that can be. For text in the content,
-			// that can be an element that the content is inside, such as a
-			// dialog. The click was in the content, so the content stays open.
+
+			// Pressing text that can't be focused focuses the nearest element
+			// around it that can be. For text in the content, that can be an
+			// element that the content is inside, such as a dialog. The press was
+			// in the content, so the content stays open.
 			if (target.contains(floating.current)) {
 				return;
 			}
+
 			closeIfOutside(target);
 		};
+
 		document.addEventListener("keydown", onKeyDown);
 		document.addEventListener("pointerdown", onPointerDown);
 		document.addEventListener("focusin", onFocusIn);
@@ -215,8 +227,8 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 		};
 	}, [anchor]);
 
-	// These handlers go on the child. They open the content, and they close it
-	// when the mouse leaves or presses the child, or the child is tapped again.
+	// These handlers go on the anchor. They open the content, and they close it
+	// when the mouse leaves or presses the anchor, or the anchor is tapped again.
 	const trigger: FloatingTriggerHandlers = {
 		// A finger can't point, and a pen leaves as it lifts, so both are left
 		// to the click that a tap makes.

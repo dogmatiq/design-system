@@ -2,7 +2,7 @@
 
 /**
  * Checks that the content of a floating trigger stays open while the focus is in
- * its child or in the content, and closes when something else is focused.
+ * its anchor or in the content, and closes when something else is focused.
  */
 
 import { act } from "react";
@@ -58,8 +58,8 @@ beforeEach(() => {
 				>
 					{({ props }) => (
 						<span {...props}>
-							<a href="/one">First in the child</a>
-							<a href="/two">Second in the child</a>
+							<a href="/one">First in the anchor</a>
+							<a href="/two">Second in the anchor</a>
 						</span>
 					)}
 				</FloatingTrigger>
@@ -69,9 +69,9 @@ beforeEach(() => {
 	});
 
 	// A click that no mouse made is a tap, which opens the content.
-	focus("First in the child");
+	focus("First in the anchor");
 	act(() => {
-		element("First in the child").click();
+		element("First in the anchor").click();
 		vi.advanceTimersByTime(1000);
 	});
 });
@@ -117,11 +117,11 @@ describe("FloatingTrigger's content", () => {
 		expect(isOpen()).toBe(true);
 	});
 
-	// In Safari, clicking a button doesn't focus it. If the child had the focus,
+	// In Safari, clicking a button doesn't focus it. If the anchor had the focus,
 	// it loses the focus, and nothing else gets it.
-	it("stays open when the child loses the focus to nothing", () => {
+	it("stays open when the anchor loses the focus to nothing", () => {
 		act(() => {
-			element("First in the child").blur();
+			element("First in the anchor").blur();
 			vi.advanceTimersByTime(1000);
 		});
 
@@ -139,20 +139,20 @@ describe("FloatingTrigger's content", () => {
 		expect(isOpen()).toBe(true);
 	});
 
-	it("stays open when the focus moves within the child", () => {
-		focus("Second in the child");
+	it("stays open when the focus moves within the anchor", () => {
+		focus("Second in the anchor");
 
 		expect(isOpen()).toBe(true);
 	});
 
-	it("stays open when the focus moves from it back to the child", () => {
+	it("stays open when the focus moves from it back to the anchor", () => {
 		focus("In the content");
-		focus("First in the child");
+		focus("First in the anchor");
 
 		expect(isOpen()).toBe(true);
 	});
 
-	it("closes when the focus leaves the child for somewhere else", () => {
+	it("closes when the focus leaves the anchor for somewhere else", () => {
 		focus("Elsewhere");
 
 		expect(isOpen()).toBe(false);

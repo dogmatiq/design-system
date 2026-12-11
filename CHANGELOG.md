@@ -17,7 +17,7 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 - **[BC]** Pressing a button in the content of a `FloatingTrigger` could close
   the content before the button did anything, because the content closed when
-  its child lost the focus. Now it closes when something else is focused, and
+  its anchor lost the focus. Now it closes when something else is focused, and
   `onBlur` is gone from `FloatingTriggerHandlers` and `TooltipChildProps`.
 
 ## [0.4.0] - 2026-12-10
