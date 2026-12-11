@@ -315,9 +315,12 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
  * Returns whether the browser treats an element's focus as coming from the
  * keyboard, and not from a click.
  *
- * This asks the browser whether the element matches the `:focus-visible`
- * selector. The browser matches it after the keyboard moves the focus, and not
- * after a click. It also matches a text field however the field got the focus.
+ * The browser keeps track of this itself, to decide when to draw a focus ring
+ * around an element. The `:focus-visible` selector matches an element when the
+ * browser would draw one. Each browser chooses its own rules, and the CSS
+ * specification suggests that a ring is drawn after the user pressed a key, and
+ * for a text field however it got the focus, but not after a click or tap on
+ * anything else.
  */
 function isFocusedByKeyboard(element: Element): boolean {
 	try {
