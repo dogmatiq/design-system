@@ -51,8 +51,8 @@ export interface FloatingTriggerProps {
 
 	/**
 	 * Returns the anchor, which is the element that the content appears beside.
-	 * It's given whether the content is open, and the handlers to put on the
-	 * anchor.
+	 * It receives `open`, which is true while the content is open, and `props`,
+	 * which are the handlers to put on the anchor.
 	 */
 	children: (state: {
 		open: boolean;
