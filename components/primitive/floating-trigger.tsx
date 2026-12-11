@@ -168,25 +168,28 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 				setAnchor(undefined);
 			}
 		};
-		const onElsewhere = (event: Event) => {
-			const target = event.target as Node;
+		const closeIfOutside = (target: Node) => {
 			if (!anchor.contains(target) && !floating.current?.contains(target)) {
 				setAnchor(undefined);
 			}
 		};
-		const onFocusIn = (event: Event) => {
+		const onPointerDown = (event: globalThis.PointerEvent) => {
+			closeIfOutside(event.target as Node);
+		};
+		const onFocusIn = (event: globalThis.FocusEvent) => {
+			const target = event.target as Node;
 			// A press in content that is inside a dialog can focus the dialog,
 			// so focusing an element that contains the content doesn't close it.
-			if (!(event.target as Node).contains(floating.current)) {
-				onElsewhere(event);
+			if (!target.contains(floating.current)) {
+				closeIfOutside(target);
 			}
 		};
 		document.addEventListener("keydown", onKeyDown);
-		document.addEventListener("pointerdown", onElsewhere);
+		document.addEventListener("pointerdown", onPointerDown);
 		document.addEventListener("focusin", onFocusIn);
 		return () => {
 			document.removeEventListener("keydown", onKeyDown);
-			document.removeEventListener("pointerdown", onElsewhere);
+			document.removeEventListener("pointerdown", onPointerDown);
 			document.removeEventListener("focusin", onFocusIn);
 		};
 	}, [anchor]);
