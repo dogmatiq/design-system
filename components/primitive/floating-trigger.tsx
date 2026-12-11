@@ -1,104 +1,75 @@
 import {
+	type ElementProps,
+	useClick,
+	useDismiss,
+	useFloating,
+	useFocus,
+	useHover,
+	useInteractions,
+} from "@floating-ui/react";
+import {
 	type FocusEvent,
-	type MouseEvent,
 	type PointerEvent,
 	type ReactElement,
 	type ReactNode,
 	useEffect,
-	useRef,
 	useState,
 } from "react";
 import { FloatingLayer } from "./floating-layer.js";
 
-/** How long, in milliseconds, a mouse rests on an element before its content opens. */
+/** How long, in milliseconds, the mouse pointer stays over the anchor before the content opens. */
 const openDelay = 300;
 
 /**
  * How long, in milliseconds, content stays after the mouse leaves, so that the
- * mouse can cross from the element to the content.
+ * mouse can cross from the anchor to the content.
  */
 const closeDelay = 200;
 
 /**
- * How soon, in milliseconds, after content closes that the next opens without
- * waiting.
+ * How long, in milliseconds, after content closes that other content still
+ * opens without waiting.
  */
 const followDelay = 500;
 
-/** Closes the content that is open, if some is. */
+/** Closes the content that is open. It's undefined while none is open. */
 let closeOpen: (() => void) | undefined;
 
 /** When content last closed, in milliseconds since the epoch. */
 let closedAt = Number.NEGATIVE_INFINITY;
 
 /**
- * The event handlers that FloatingTrigger gives to its child, which the child
- * has to pass on to the DOM element that it draws.
+ * The props that FloatingTrigger gives to its anchor, which are mostly event
+ * handlers. The anchor has to pass them on to the DOM element that it draws.
  */
-export interface FloatingTriggerHandlers {
-	onPointerEnter: (event: PointerEvent<HTMLElement>) => void;
-	onPointerLeave: (event: PointerEvent<HTMLElement>) => void;
-	onPointerDown: (event: PointerEvent<HTMLElement>) => void;
-	onClick: (event: MouseEvent<HTMLElement>) => void;
-	onFocus: (event: FocusEvent<HTMLElement>) => void;
-	onBlur: (event: FocusEvent<HTMLElement>) => void;
-}
+export type FloatingTriggerAnchorProps = Record<string, unknown>;
 
 export interface FloatingTriggerProps {
 	/**
-	 * What floats beside the child while it's open.
+	 * The content to float beside the anchor, from when it opens until it
+	 * closes.
 	 */
 	content: ReactNode;
 
 	/**
-	 * Returns the one element that the content is beside, which is the child. It's
-	 * given whether the content is open, and the handlers to put on the child.
+	 * Returns the anchor, which is the element that the content appears beside.
+	 * It receives `open`, which is true while the content is open, and `props`,
+	 * which are the props to put on the anchor.
+	 *
+	 * If the anchor has props of its own, such as event handlers, pass them to
+	 * `getProps`, which returns them merged with `props`. Both of an event's
+	 * handlers are called.
 	 */
 	children: (state: {
 		open: boolean;
-		props: FloatingTriggerHandlers;
+		props: FloatingTriggerAnchorProps;
+		getProps: (own?: FloatingTriggerAnchorProps) => FloatingTriggerAnchorProps;
 	}) => ReactElement;
 }
 
 /**
- * Returns handlers that call an element's own and then FloatingTrigger's, for an
- * element that sets handlers of its own.
- */
-export function chainHandlers(
-	own: Partial<FloatingTriggerHandlers>,
-	ours: FloatingTriggerHandlers,
-): FloatingTriggerHandlers {
-	return {
-		onPointerEnter: (event) => {
-			own.onPointerEnter?.(event);
-			ours.onPointerEnter(event);
-		},
-		onPointerLeave: (event) => {
-			own.onPointerLeave?.(event);
-			ours.onPointerLeave(event);
-		},
-		onPointerDown: (event) => {
-			own.onPointerDown?.(event);
-			ours.onPointerDown(event);
-		},
-		onClick: (event) => {
-			own.onClick?.(event);
-			ours.onClick(event);
-		},
-		onFocus: (event) => {
-			own.onFocus?.(event);
-			ours.onFocus(event);
-		},
-		onBlur: (event) => {
-			own.onBlur?.(event);
-			ours.onBlur(event);
-		},
-	};
-}
-
-/**
- * FloatingTrigger floats content next to an element, while the element is
- * pointed at, focused or tapped. The element is the trigger's child.
+ * FloatingTrigger floats content next to an element. That element is called the
+ * anchor. The lists below say when the content opens and closes.
  *
  * ```tsx
  * <FloatingTrigger content={<FloatingSurface>Content</FloatingSurface>}>
@@ -108,50 +79,45 @@ export function chainHandlers(
  *
  * The content opens when:
  *
- * - a mouse rests on the child,
- * - the keyboard focuses the child, or
- * - the child is tapped.
+ * - the mouse pointer stays over the anchor for a moment,
+ * - the anchor is focused with the keyboard, or
+ * - the anchor is tapped with a finger or pen.
  *
  * It closes when:
  *
- * - the mouse is no longer within the child or the content,
- * - the child loses the focus,
- * - something else is pressed, or
+ * - the mouse pointer leaves both the anchor and the content,
+ * - the anchor is pressed with the mouse, or tapped again,
+ * - something outside the anchor and the content is pressed,
+ * - something outside them is focused, or
  * - **Escape** is pressed.
  *
  * When content opens, it closes any other content that a FloatingTrigger has
  * open.
+ *
+ * The hover, focus, tap and dismiss rules come from Floating UI's `useHover`,
+ * `useFocus`, `useClick` and `useDismiss` hooks. FloatingLayer places the
+ * content.
  */
 export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
-	// The element that the content is beside, while it's open.
-	const [anchor, setAnchor] = useState<HTMLElement>();
+	const [open, setOpen] = useState(false);
 
-	const timer = useRef<number>(undefined);
-	const floating = useRef<HTMLDivElement>(null);
-	const pressedWith = useRef<string>(undefined);
+	// useFloating also works out where to put the content, but FloatingLayer
+	// places it, so that result isn't used.
+	const { refs, context, elements } = useFloating({
+		open,
+		onOpenChange: setOpen,
+	});
 
-	/** Opens the content beside an element, or closes it if given none. */
-	function show(element: HTMLElement | undefined, wait = 0) {
-		window.clearTimeout(timer.current);
-
-		// Other content that is open, or has just closed, spares the wait.
-		const soon = closeOpen !== undefined || Date.now() - closedAt < followDelay;
-
-		timer.current = window.setTimeout(
-			() => setAnchor(element),
-			element && soon ? 0 : wait,
-		);
-	}
-
-	useEffect(() => () => window.clearTimeout(timer.current), []);
-
-	// Only one piece of content is open at a time.
+	// Only one piece of content is open at a time. When this content opens, it
+	// closes the content that is open, and takes its place as the one that is
+	// open. When this content closes, it records the time, so that other content
+	// can open without waiting.
 	useEffect(() => {
-		if (!anchor) {
+		if (!open) {
 			return;
 		}
 		closeOpen?.();
-		const close = () => setAnchor(undefined);
+		const close = () => setOpen(false);
 		closeOpen = close;
 		return () => {
 			if (closeOpen === close) {
@@ -159,101 +125,120 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 			}
 			closedAt = Date.now();
 		};
-	}, [anchor]);
+	}, [open]);
 
-	// Escape, and a press anywhere else, close it.
+	// A modal dialog closes when Escape is pressed, unless the press is
+	// prevented. Preventing it means that the press closes only the content, and
+	// not the dialog that the content might be in. useDismiss stops the press from
+	// reaching listeners on the document, so this listens earlier, in the capture
+	// phase.
 	useEffect(() => {
-		if (!anchor) {
+		if (!open) {
 			return;
 		}
 		const onKeyDown = (event: KeyboardEvent) => {
 			if (event.key === "Escape") {
-				// So that the same press doesn't also close a modal dialog.
 				event.preventDefault();
-				setAnchor(undefined);
 			}
 		};
-		const onPointerDown = (event: globalThis.PointerEvent) => {
-			const target = event.target as Node;
-			if (!anchor.contains(target) && !floating.current?.contains(target)) {
-				setAnchor(undefined);
-			}
-		};
-		document.addEventListener("keydown", onKeyDown);
-		document.addEventListener("pointerdown", onPointerDown);
-		return () => {
-			document.removeEventListener("keydown", onKeyDown);
-			document.removeEventListener("pointerdown", onPointerDown);
-		};
-	}, [anchor]);
+		document.addEventListener("keydown", onKeyDown, true);
+		return () => document.removeEventListener("keydown", onKeyDown, true);
+	}, [open]);
 
-	const trigger: FloatingTriggerHandlers = {
-		// A finger can't point, and a pen leaves as it lifts, so both are left
-		// to the click that a tap makes.
-		onPointerEnter: (event: PointerEvent<HTMLElement>) => {
-			if (event.pointerType === "mouse") {
-				show(event.currentTarget, openDelay);
-			}
-		},
-		onPointerLeave: (event: PointerEvent<HTMLElement>) => {
-			if (event.pointerType === "mouse") {
-				show(undefined, closeDelay);
-			}
-		},
-		onPointerDown: (event: PointerEvent<HTMLElement>) => {
-			pressedWith.current = event.pointerType;
-			// A mouse press closes it. A finger or a pen may be starting a
-			// scroll, so what it does waits for the click that a tap makes.
-			if (event.pointerType === "mouse") {
-				show(undefined);
-			}
-		},
-		onFocus: (event: FocusEvent<HTMLElement>) => {
-			if (hasFocusRing(event.currentTarget)) {
-				show(event.currentTarget);
-			}
-		},
-		onBlur: () => {
-			show(undefined);
-		},
-		onClick: (event: MouseEvent<HTMLElement>) => {
-			// A tap opens it, and a second tap closes it.
-			if (pressedWith.current !== "mouse") {
-				show(anchor ? undefined : event.currentTarget);
-			}
+	// Opens after the mouse stays over the anchor for a moment, and closes after
+	// it leaves. A finger can't hover. A pen can hover on some devices and not on
+	// others, so a pen isn't treated like a mouse either. Both are left to the tap
+	// below.
+	const hover = useHover(context, {
+		mouseOnly: true,
+		delay: () => ({
+			// Opening doesn't wait if other content is open, or closed a moment ago.
+			open:
+				closeOpen !== undefined || Date.now() - closedAt < followDelay
+					? 0
+					: openDelay,
+			close: closeDelay,
+		}),
+	});
+
+	// Opens when the anchor is focused with the keyboard, and not by a click,
+	// because a press on the anchor closes the content. It closes when the focus
+	// moves from the anchor to something that isn't in the content.
+	const focus = useFocus(context);
+
+	// A tap opens the content, and a second tap closes it. The mouse is left out,
+	// because it opens the content by hovering.
+	const tap = useClick(context, { ignoreMouse: true, keyboardHandlers: false });
+
+	// Closes on Escape, and on a press outside the anchor and the content.
+	const dismiss = useDismiss(context);
+
+	// A press with the mouse closes the content. The reason that it passes tells
+	// useFocus not to open the content again because the press focused the
+	// anchor.
+	const press: ElementProps = {
+		reference: {
+			onPointerDown: (event: PointerEvent) => {
+				if (event.pointerType === "mouse") {
+					context.onOpenChange(false, event.nativeEvent, "reference-press");
+				}
+			},
 		},
 	};
 
+	// Closes the content when the focus moves from inside it to something that
+	// is outside both it and the anchor, such as when the Tab key is pressed.
+	// The focus can also move to nothing, which happens when something that
+	// can't be focused is pressed. That press is a press outside, which
+	// useDismiss handles, so it needs no handling here.
+	const focusOut: ElementProps = {
+		floating: {
+			onBlur: (event: FocusEvent) => {
+				const next = event.relatedTarget;
+				if (
+					next instanceof Node &&
+					!event.currentTarget.contains(next) &&
+					!elements.domReference?.contains(next)
+				) {
+					context.onOpenChange(false, event.nativeEvent, "focus-out");
+				}
+			},
+		},
+	};
+
+	const { getReferenceProps, getFloatingProps } = useInteractions([
+		hover,
+		focus,
+		tap,
+		dismiss,
+		press,
+		focusOut,
+	]);
+
+	const anchor = elements.domReference as HTMLElement | null;
+
 	return (
 		<>
-			{children({ open: anchor !== undefined, props: trigger })}
-			{anchor && (
+			{children({
+				open,
+				props: getReferenceProps({ ref: refs.setReference }),
+				getProps: (own) =>
+					getReferenceProps({ ...own, ref: refs.setReference }),
+			})}
+			{open && anchor && (
 				<FloatingLayer anchor={anchor}>
-					<div
-						ref={floating}
-						onPointerEnter={() => window.clearTimeout(timer.current)}
-						onPointerLeave={(event) => {
-							if (event.pointerType === "mouse") {
-								show(undefined, closeDelay);
-							}
-						}}
-					>
+					{/*
+					 * getFloatingProps makes this element focusable. Pressing text
+					 * in the content, or a button in Safari, focuses the nearest
+					 * element around it that can be focused, which is this one. So
+					 * the focus stays inside the content, and the content stays
+					 * open.
+					 */}
+					<div ref={refs.setFloating} {...getFloatingProps()}>
 						{content}
 					</div>
 				</FloatingLayer>
 			)}
 		</>
 	);
-}
-
-/**
- * Returns whether an element has the focus in the way that shows a ring around
- * it, which is by the keyboard, and not by a click.
- */
-function hasFocusRing(element: Element): boolean {
-	try {
-		return element.matches(":focus-visible");
-	} catch {
-		return true;
-	}
 }

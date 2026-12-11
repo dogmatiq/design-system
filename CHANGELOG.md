@@ -11,6 +11,33 @@ The format is based on [Keep a Changelog], and this project adheres to
 [keep a changelog]: https://keepachangelog.com/en/1.1.0/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
+## [Unreleased]
+
+### Added
+
+- Added `getProps` to the argument that `FloatingTrigger` passes to its
+  `children` function. It returns the anchor's own props, such as event
+  handlers, merged with `props`.
+
+### Changed
+
+- `FloatingTrigger` and `Tooltip` now use the hooks of Floating UI to decide
+  when their content opens and closes, so `@floating-ui/react` is a new
+  dependency.
+- **[BC]** Renamed `FloatingTriggerHandlers` to `FloatingTriggerAnchorProps`,
+  which is now a record of props, because the props that `FloatingTrigger` gives
+  its anchor are more than event handlers. `TooltipChildProps` extends it.
+
+### Fixed
+
+- Pressing a button in the content of a `FloatingTrigger` could close the
+  content before the button did anything, because the content closed when its
+  anchor lost the focus. Now it stays open while the focus is inside it, and
+  closes when the focus moves to something outside it and the anchor.
+- Clicking a text field that was the anchor of a `FloatingTrigger` or `Tooltip`
+  opened the content, though a click opens it for no other anchor. Now only
+  focus from the keyboard opens it.
+
 ## [0.4.0] - 2026-12-10
 
 ### Added
