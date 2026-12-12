@@ -19,9 +19,9 @@ The format is based on [Keep a Changelog], and this project adheres to
   when their content opens and closes, so `@floating-ui/react` is a new
   dependency.
 - **[BC]** Replaced `props`, which `FloatingTrigger` passes to its `children`
-  function, with `getProps`. It returns the props to put on the anchor, merged
-  with the ones that the anchor has of its own, such as event handlers and a
-  `ref`.
+  function, with `getProps`. It returns the props to put on the anchor,
+  together with the props that the anchor has of its own, such as event handlers
+  and a `ref`.
 - **[BC]** Renamed `FloatingTriggerHandlers` to `FloatingTriggerAnchorProps`,
   which is now a record of props, because the props that `FloatingTrigger` gives
   its anchor include a `ref`, and are more than event handlers.

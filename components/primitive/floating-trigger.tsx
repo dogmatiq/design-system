@@ -61,8 +61,9 @@ export interface FloatingTriggerProps {
 	 * anchor draws.
 	 *
 	 * If the anchor has props of its own, such as event handlers or a `ref`, pass
-	 * them to `getProps`, which returns them merged with FloatingTrigger's. Both
-	 * of an event's handlers are called.
+	 * them to `getProps`, which returns them together with the props that
+	 * FloatingTrigger needs. When both have a handler for the same event, both
+	 * handlers are called.
 	 */
 	children: (state: {
 		open: boolean;
