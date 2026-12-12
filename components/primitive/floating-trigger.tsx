@@ -32,8 +32,8 @@ const closeDelay = 300;
  */
 const followDelay = 300;
 
-/** Closes the content that is open. It's undefined while none is open. */
-let closeOpen: (() => void) | undefined;
+/** Closes the content that is open now. It's undefined while none is open. */
+let closeCurrentContent: (() => void) | undefined;
 
 /** When content last closed, in milliseconds since the epoch. */
 let closedAt = Number.NEGATIVE_INFINITY;
@@ -91,8 +91,8 @@ export interface FloatingTriggerProps {
  * - something outside them is focused, or
  * - **Escape** is pressed.
  *
- * When content opens, it closes any other content that a FloatingTrigger has
- * open.
+ * Opening content closes the content of any other FloatingTrigger, so only one
+ * is open at a time.
  *
  * The hover, focus, tap and dismiss rules come from Floating UI's `useHover`,
  * `useFocus`, `useClick` and `useDismiss` hooks. FloatingLayer places the
@@ -109,19 +109,19 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 	});
 
 	// Only one piece of content is open at a time. When this content opens, it
-	// closes the content that is open, and takes its place as the one that is
-	// open. When this content closes, it records the time, so that other content
-	// can open without waiting.
+	// closes the current content, if there is any, and becomes the current
+	// content. When this content closes, it records the time, so that content
+	// that opens soon after doesn't have to wait.
 	useEffect(() => {
 		if (!open) {
 			return;
 		}
-		closeOpen?.();
+		closeCurrentContent?.();
 		const close = () => setOpen(false);
-		closeOpen = close;
+		closeCurrentContent = close;
 		return () => {
-			if (closeOpen === close) {
-				closeOpen = undefined;
+			if (closeCurrentContent === close) {
+				closeCurrentContent = undefined;
 			}
 			closedAt = Date.now();
 		};
@@ -154,7 +154,7 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 		delay: () => ({
 			// Opening doesn't wait if other content is open, or closed a moment ago.
 			open:
-				closeOpen !== undefined || Date.now() - closedAt < followDelay
+				closeCurrentContent !== undefined || Date.now() - closedAt < followDelay
 					? 0
 					: openDelay,
 			close: closeDelay,
