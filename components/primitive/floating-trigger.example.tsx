@@ -10,10 +10,10 @@ export function Example() {
 				</FloatingSurface>
 			}
 		>
-			{({ props }) => (
+			{({ getProps }) => (
 				<button
 					type="button"
-					{...props}
+					{...getProps()}
 					className="rounded-lg border border-line px-3 py-2 text-sm"
 				>
 					Element

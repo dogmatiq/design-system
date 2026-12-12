@@ -11,6 +11,36 @@ The format is based on [Keep a Changelog], and this project adheres to
 [keep a changelog]: https://keepachangelog.com/en/1.1.0/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 
+## [Unreleased]
+
+### Changed
+
+- `FloatingTrigger` and `Tooltip` now use the hooks of Floating UI to decide
+  when their content opens and closes, so `@floating-ui/react` is a new
+  dependency.
+- **[BC]** Replaced `props`, which `FloatingTrigger` passes to its `children`
+  function, with `getProps`. It returns the props to put on the anchor,
+  together with the props that the anchor has of its own, such as event handlers
+  and a `ref`.
+- **[BC]** Renamed `FloatingTriggerHandlers` to `FloatingTriggerAnchorProps`,
+  which is now a record of props, because the props that `FloatingTrigger` gives
+  its anchor include a `ref`, and are more than event handlers.
+  `TooltipChildProps` extends it.
+- The content of a `FloatingTrigger` and a `Tooltip` now opens after the mouse
+  pointer stays over the anchor for 700 milliseconds, and closes 300
+  milliseconds after the pointer leaves, as Radix's do. Other content opens at
+  once for 300 milliseconds after one closes. They were 300, 200 and 500.
+
+### Fixed
+
+- Pressing a button in the content of a `FloatingTrigger` could close the
+  content before the button did anything, because the content closed when its
+  anchor lost the focus. Now it stays open while the focus is inside it, and
+  closes when the focus moves to something outside it and the anchor.
+- Clicking a text field that was the anchor of a `FloatingTrigger` or `Tooltip`
+  opened the content, though a click opens it for no other anchor. Now only
+  focus from the keyboard opens it.
+
 ## [0.4.0] - 2026-12-10
 
 ### Added

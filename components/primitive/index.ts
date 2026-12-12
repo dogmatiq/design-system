@@ -8,6 +8,6 @@ export {
 } from "./floating-surface.js";
 export {
 	FloatingTrigger,
-	type FloatingTriggerHandlers,
+	type FloatingTriggerAnchorProps,
 	type FloatingTriggerProps,
 } from "./floating-trigger.js";

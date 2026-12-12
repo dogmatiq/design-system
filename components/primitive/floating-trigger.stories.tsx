@@ -6,7 +6,7 @@ import { FloatingTrigger } from "./floating-trigger.js";
 const meta = {
 	title: "Primitive/FloatingTrigger",
 	component: FloatingTrigger,
-	args: { content: null, children: ({ props }) => <span {...props} /> },
+	args: { content: null, children: ({ getProps }) => <span {...getProps()} /> },
 } satisfies Meta<typeof FloatingTrigger>;
 
 export default meta;
