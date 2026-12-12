@@ -27,6 +27,10 @@ The format is based on [Keep a Changelog], and this project adheres to
 - **[BC]** Renamed `FloatingTriggerHandlers` to `FloatingTriggerAnchorProps`,
   which is now a record of props, because the props that `FloatingTrigger` gives
   its anchor are more than event handlers. `TooltipChildProps` extends it.
+- The content of a `FloatingTrigger` and a `Tooltip` now opens after the mouse
+  pointer stays over the anchor for 700 milliseconds, and closes 300
+  milliseconds after the pointer leaves, as Radix's do. Other content opens at
+  once for 300 milliseconds after one closes. They were 300, 200 and 500.
 
 ### Fixed
 

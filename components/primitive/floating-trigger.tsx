@@ -18,19 +18,19 @@ import {
 import { FloatingLayer } from "./floating-layer.js";
 
 /** How long, in milliseconds, the mouse pointer stays over the anchor before the content opens. */
-const openDelay = 300;
+const openDelay = 700;
 
 /**
  * How long, in milliseconds, content stays after the mouse leaves, so that the
  * mouse can cross from the anchor to the content.
  */
-const closeDelay = 200;
+const closeDelay = 300;
 
 /**
  * How long, in milliseconds, after content closes that other content still
  * opens without waiting.
  */
-const followDelay = 500;
+const followDelay = 300;
 
 /** Closes the content that is open. It's undefined while none is open. */
 let closeOpen: (() => void) | undefined;
