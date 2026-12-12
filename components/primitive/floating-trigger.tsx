@@ -12,7 +12,10 @@ import {
 	type PointerEvent,
 	type ReactElement,
 	type ReactNode,
+	type Ref,
+	useCallback,
 	useEffect,
+	useRef,
 	useState,
 } from "react";
 import { FloatingLayer } from "./floating-layer.js";
@@ -39,8 +42,8 @@ let closeCurrentContent: (() => void) | undefined;
 let closedAt = Number.NEGATIVE_INFINITY;
 
 /**
- * The props that FloatingTrigger gives to its anchor, which are mostly event
- * handlers. The anchor has to pass them on to the DOM element that it draws.
+ * The props that FloatingTrigger gives to its anchor, which are event handlers
+ * and a `ref`. The anchor has to pass them on to the DOM element that it draws.
  */
 export type FloatingTriggerAnchorProps = Record<string, unknown>;
 
@@ -53,16 +56,16 @@ export interface FloatingTriggerProps {
 
 	/**
 	 * Returns the anchor, which is the element that the content appears beside.
-	 * It receives `open`, which is true while the content is open, and `props`,
-	 * which are the props to put on the anchor.
+	 * It receives `open`, which is true while the content is open, and
+	 * `getProps`, which returns the props to put on the DOM element that the
+	 * anchor draws.
 	 *
-	 * If the anchor has props of its own, such as event handlers, pass them to
-	 * `getProps`, which returns them merged with `props`. Both of an event's
-	 * handlers are called.
+	 * If the anchor has props of its own, such as event handlers or a `ref`, pass
+	 * them to `getProps`, which returns them merged with FloatingTrigger's. Both
+	 * of an event's handlers are called.
 	 */
 	children: (state: {
 		open: boolean;
-		props: FloatingTriggerAnchorProps;
 		getProps: (own?: FloatingTriggerAnchorProps) => FloatingTriggerAnchorProps;
 	}) => ReactElement;
 }
@@ -73,7 +76,7 @@ export interface FloatingTriggerProps {
  *
  * ```tsx
  * <FloatingTrigger content={<FloatingSurface>Content</FloatingSurface>}>
- *   {({ props }) => <span {...props}>Element</span>}
+ *   {({ getProps }) => <span {...getProps()}>Element</span>}
  * </FloatingTrigger>
  * ```
  *
@@ -93,20 +96,37 @@ export interface FloatingTriggerProps {
  *
  * Opening content closes the content of any other FloatingTrigger, so only one
  * is open at a time.
- *
- * The hover, focus, tap and dismiss rules come from Floating UI's `useHover`,
- * `useFocus`, `useClick` and `useDismiss` hooks. FloatingLayer places the
- * content.
  */
 export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 	const [open, setOpen] = useState(false);
 
-	// useFloating also works out where to put the content, but FloatingLayer
-	// places it, so that result isn't used.
+	// The rules for when the content opens and closes come from Floating UI's
+	// hooks, which are used below. FloatingLayer places the content.
+	// useFloating also works out where to put it, but that result isn't used.
 	const { refs, context, elements } = useFloating({
 		open,
 		onOpenChange: setOpen,
 	});
+
+	// The anchor's own `ref`, which getProps is given with the anchor's own props.
+	const ownRef = useRef<Ref<Element> | undefined>(undefined);
+
+	// Tells useFloating which element the anchor draws, and passes the element
+	// on to the anchor's own `ref`. This function has to stay the same between
+	// renders. If it changed, React would call it with nothing and then with the
+	// element on every render, and useFloating would update on each call.
+	const setAnchor = useCallback(
+		(element: Element | null) => {
+			refs.setReference(element);
+			const own = ownRef.current;
+			if (typeof own === "function") {
+				own(element);
+			} else if (own) {
+				own.current = element;
+			}
+		},
+		[refs],
+	);
 
 	// Only one piece of content is open at a time. When this content opens, it
 	// closes the current content, if there is any, and becomes the current
@@ -221,9 +241,10 @@ export function FloatingTrigger({ content, children }: FloatingTriggerProps) {
 		<>
 			{children({
 				open,
-				props: getReferenceProps({ ref: refs.setReference }),
-				getProps: (own) =>
-					getReferenceProps({ ...own, ref: refs.setReference }),
+				getProps: (own) => {
+					ownRef.current = own?.ref as Ref<Element> | undefined;
+					return getReferenceProps({ ...own, ref: setAnchor });
+				},
 			})}
 			{open && anchor && (
 				<FloatingLayer anchor={anchor}>

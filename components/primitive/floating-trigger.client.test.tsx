@@ -8,7 +8,7 @@
  * The events are made by hand, so each test says which real event it stands for.
  */
 
-import { act } from "react";
+import { act, createRef } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FloatingTrigger } from "./floating-trigger.js";
@@ -77,8 +77,8 @@ beforeEach(() => {
 				<FloatingTrigger
 					content={<button type="button">In the content</button>}
 				>
-					{({ props }) => (
-						<span {...props}>
+					{({ getProps }) => (
+						<span {...getProps()}>
 							<a href="/one">First in the anchor</a>
 							<a href="/two">Second in the anchor</a>
 						</span>
@@ -87,8 +87,8 @@ beforeEach(() => {
 				<FloatingTrigger
 					content={<button type="button">In the other content</button>}
 				>
-					{({ props }) => (
-						<button type="button" {...props}>
+					{({ getProps }) => (
+						<button type="button" {...getProps()}>
 							Other anchor
 						</button>
 					)}
@@ -228,5 +228,40 @@ describe("FloatingTrigger's content, as the focus moves", () => {
 		focus("Elsewhere");
 
 		expect(isOpen()).toBe(false);
+	});
+});
+
+describe("FloatingTrigger's anchor", () => {
+	// An anchor can have a `ref` of its own, as a `Tooltip`'s child can.
+	it("passes the element that it draws to its own ref, once", () => {
+		const object = createRef<HTMLElement>();
+		const callback = vi.fn();
+		const tree = (
+			<>
+				<FloatingTrigger content="One">
+					{({ getProps }) => (
+						<span id="with-object" {...getProps({ ref: object })}>
+							A
+						</span>
+					)}
+				</FloatingTrigger>
+				<FloatingTrigger content="Two">
+					{({ getProps }) => (
+						<span id="with-callback" {...getProps({ ref: callback })}>
+							B
+						</span>
+					)}
+				</FloatingTrigger>
+			</>
+		);
+
+		act(() => root.render(tree));
+		act(() => root.render(tree));
+
+		expect(object.current?.id).toBe("with-object");
+		expect(callback).toHaveBeenCalledTimes(1);
+		expect(callback).toHaveBeenCalledWith(
+			document.getElementById("with-callback"),
+		);
 	});
 });

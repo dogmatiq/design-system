@@ -13,20 +13,19 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 ## [Unreleased]
 
-### Added
-
-- Added `getProps` to the argument that `FloatingTrigger` passes to its
-  `children` function. It returns the anchor's own props, such as event
-  handlers, merged with `props`.
-
 ### Changed
 
 - `FloatingTrigger` and `Tooltip` now use the hooks of Floating UI to decide
   when their content opens and closes, so `@floating-ui/react` is a new
   dependency.
+- **[BC]** Replaced `props`, which `FloatingTrigger` passes to its `children`
+  function, with `getProps`. It returns the props to put on the anchor, merged
+  with the ones that the anchor has of its own, such as event handlers and a
+  `ref`.
 - **[BC]** Renamed `FloatingTriggerHandlers` to `FloatingTriggerAnchorProps`,
   which is now a record of props, because the props that `FloatingTrigger` gives
-  its anchor are more than event handlers. `TooltipChildProps` extends it.
+  its anchor include a `ref`, and are more than event handlers.
+  `TooltipChildProps` extends it.
 - The content of a `FloatingTrigger` and a `Tooltip` now opens after the mouse
   pointer stays over the anchor for 700 milliseconds, and closes 300
   milliseconds after the pointer leaves, as Radix's do. Other content opens at
